@@ -13,6 +13,7 @@ import org.polyfrost.oneconfig.api.hypixel.v1.HypixelUtils
 import org.polyfrost.oneconfig.utils.v1.dsl.mc
 import tomeko.hychatter.config.HyChatterConfig
 import tomeko.hychatter.config.LanguageData
+import tomeko.hychatter.utils.HypixelPackets
 
 object AntiGL {
     fun register() {
@@ -20,26 +21,21 @@ object AntiGL {
     }
 
     private fun onGameReceive(component: Component, fromActionBar: Boolean): Boolean {
-        if (fromActionBar || !HyChatterConfig.antiGL) return true
+        if (fromActionBar || !HyChatterConfig.antiGL || !HypixelPackets.onHypixel) return true
 
         val message =
-            //? if ornithe {
-            //component.unformattedText
+        //? if ornithe {
+        //component.unformattedText
             //?} else {
             component.string
-            //?}
+        //?}
 
-        if (!HypixelUtils.getLocation().inGame()
-            || (message.startsWith("-") && message.endsWith("-"))
-            || (message.startsWith("▬") && message.endsWith("▬"))
-            || (message.startsWith("≡") && message.endsWith("≡"))
-            || !message.contains(": ")
-            || message.contains(mc.user.name, true)
-        ) return true
-        if (message.contains(LanguageData.GL_MESSAGES)) {
-            return false
-        }
-
-        return true
+        return (!HypixelUtils.getLocation().inGame()
+                || (message.startsWith("-") && message.endsWith("-"))
+                || (message.startsWith("▬") && message.endsWith("▬"))
+                || (message.startsWith("≡") && message.endsWith("≡"))
+                || !message.contains(": ")
+                || message.contains(mc.user.name, true))
+                || !message.contains(LanguageData.GL_MESSAGES)
     }
 }
