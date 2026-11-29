@@ -71,13 +71,15 @@ object PlayCommand
             1
         }
         .then(
-            argument("game", StringArgumentType.greedyString())
+            argument("hychatter_game", StringArgumentType.greedyString())
                 .suggests { _, builder ->
-                    complete(builder.remaining).forEach { builder.suggest(it) }
+                    complete(builder.remaining).forEach {
+                        builder.suggest(it)
+                    }
                     builder.buildFuture()
                 }
                 .executes { ctx ->
-                    play(StringArgumentType.getString(ctx, "game"))
+                    play(StringArgumentType.getString(ctx, "hychatter_game"))
                     1
                 }
         )
@@ -135,7 +137,7 @@ object PlayCommand
         //? if 1.8.9
         Minecraft.getMinecraft().thePlayer?.sendQueue?.addToSendQueue(C01PacketChatMessage(command))
         //? else
-        //Minecraft.getInstance().player?.connection?.sendCommand(command.removePrefix("/"))
+        //Minecraft.getInstance().player?.connection?.sendChat(command)
     }
 
     private fun showError(message: String) {
