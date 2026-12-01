@@ -29,8 +29,10 @@ import org.joml.Matrix4f
 *///?}
 //? if forge
 //import cc.polyfrost.oneconfig.config.core.OneColor as PolyColor
-//? else
+//? else {
 import org.polyfrost.compose.render.PolyColor
+import tomeko.hychatter.config.HyChatterConfig
+//?}
 //? if 1.8.9 {
 import tomeko.hychatter.event.ClientTickEvents
 import tomeko.hychatter.event.RenderWorldLastEvent
@@ -90,6 +92,9 @@ object WaypointRenderer {
         /*context: LevelRenderContext
         *///?}
     ) {
+        //? if !forge
+        if (!HyChatterConfig.enabled) return
+
         for (waypoint in waypoints) {
             renderWaypoint(
                 waypoint,

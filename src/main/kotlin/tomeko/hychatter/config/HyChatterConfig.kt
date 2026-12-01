@@ -70,6 +70,11 @@ object HyChatterConfig : Config(
         }
     }
 
+    //? if !forge {
+    @MasterToggle
+    var enabled: Boolean = true
+    //?}
+
     //? if forge
     //@Exclude
     private const val CATEGORY_AUTOMATIC = "Automatic"
@@ -789,6 +794,8 @@ object HyChatterConfig : Config(
         subcategory = SUBCATEGORY_COORDS_WAYPOINTS
     )
     var coordsWaypointsEnabled = true
+        //? if !forge
+        get() = enabled && field
 
     @Color(
         //? if forge
@@ -1559,4 +1566,6 @@ object HyChatterConfig : Config(
         category = CATEGORY_DEBUG
     )
     var debugModeEnabled = false
+        //? if !forge
+        get() = enabled && field
 }
