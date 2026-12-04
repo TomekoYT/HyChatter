@@ -68,6 +68,8 @@ object HyChatterConfig : Config(
                 addDependency(dependency, condition)
             }
         }
+        hideIf("debugModeInfo") { true }
+        hideIf("debugModeEnabled") { true }
     }
 
     //? if !forge {
@@ -143,8 +145,8 @@ object HyChatterConfig : Config(
         //name =
         //? else
         title =
-            "Auto GG First Message Delay",
-        description = "Delay after the game ends to say the first message in seconds.",
+            "Auto GG First Message Delay (seconds)",
+        description = "How long to wait after the game ends before saying the first message.",
         min = 0f, max = 5f,
         //? if forge
         //step = 1,
@@ -170,8 +172,8 @@ object HyChatterConfig : Config(
         //name =
         //? else
         title =
-            "Auto GG Second Message Delay",
-        description = "Delay after the game ends to say the second message in seconds.",
+            "Auto GG Second Message Delay (seconds)",
+        description = "How long to wait after the game ends before saying the second message.",
         min = 0f, max = 5f,
         //? if forge
         //step = 1,
@@ -240,7 +242,7 @@ object HyChatterConfig : Config(
         //name =
         //? else
         title =
-            "AutoWB",
+            "Auto Welcome Back",
         description = "Says a configurable message to your friends/guild when they join.",
         category = CATEGORY_AUTOMATIC, subcategory = SUBCATEGORY_AUTOWB
     )
@@ -251,7 +253,7 @@ object HyChatterConfig : Config(
         //name =
         //? else
         title =
-            "Guild AutoWB",
+            "Guild Auto Welcome Back",
         description = "Send messages in guild chat when a guild member joins.",
         category = CATEGORY_AUTOMATIC, subcategory = SUBCATEGORY_AUTOWB
     )
@@ -262,7 +264,7 @@ object HyChatterConfig : Config(
         //name =
         //? else
         title =
-            "Friend AutoWB",
+            "Friend Auto Welcome Back",
         description = "Messages your friends when they join.",
         category = CATEGORY_AUTOMATIC, subcategory = SUBCATEGORY_AUTOWB
     )
@@ -273,8 +275,8 @@ object HyChatterConfig : Config(
         //name =
         //? else
         title =
-            "AutoWB Delay",
-        description = "Delay after a friend/guild member joins to say the message in seconds.",
+            "Auto Welcome Back Delay (seconds)",
+        description = "How long to wait after a friend/guild member joins before saying the message.",
         min = 2f, max = 10f,
         //? if forge
         //step = 1,
@@ -289,7 +291,7 @@ object HyChatterConfig : Config(
         //name =
         //? else
         title =
-            "AutoWB Message",
+            "Auto Welcome Back Message",
         description = "Choose what message is said when a friend/guild member joins. \"%player%\" will be replaced with the player's name.",
         category = CATEGORY_AUTOMATIC, subcategory = SUBCATEGORY_AUTOWB
     )
@@ -300,8 +302,8 @@ object HyChatterConfig : Config(
         //name =
         //? else
         title =
-            "AutoWB Reply Mode",
-        description = "Choose how AutoWB responds when a friend or guild member joins.",
+            "Auto Welcome Back Reply Mode",
+        description = "Choose how Auto Welcome Back responds when a friend or guild member joins.",
         options = [
             "Message",
             "Random Message",
@@ -512,7 +514,7 @@ object HyChatterConfig : Config(
         //? else
         title =
             "Put Notify Message In Capital Letters",
-        description = "Put the message in capital messages instead of proper formatting.",
+        description = "Put the message in capital letters instead of proper formatting.",
         category = CATEGORY_AUTOMATIC, subcategory = SUBCATEGORY_SOCIAL
     )
     var notifyWhenKickInCaps = false
@@ -555,8 +557,8 @@ object HyChatterConfig : Config(
         //name =
         //? else
         title =
-            "Guild Welcome Message Delay",
-        description = "Delay before sending the welcome message in seconds.",
+            "Guild Welcome Message Delay (seconds)",
+        description = "How long to wait before sending the welcome message.",
         min = 2f, max = 10f,
         //? if forge
         //step = 1,
@@ -824,7 +826,7 @@ object HyChatterConfig : Config(
         //name =
         //? else
         title =
-            "Render Owner",
+            "Show Sender",
         category = CATEGORY_WAYPOINTS,
         subcategory = SUBCATEGORY_COORDS_WAYPOINTS
     )
@@ -850,7 +852,7 @@ object HyChatterConfig : Config(
         //name =
         //? else
         title =
-            "Render Text",
+            "Show Label",
         category = CATEGORY_WAYPOINTS,
         subcategory = SUBCATEGORY_COORDS_WAYPOINTS
     )
@@ -876,7 +878,7 @@ object HyChatterConfig : Config(
         //name =
         //? else
         title =
-            "Render Distance",
+            "Show Distance",
         category = CATEGORY_WAYPOINTS,
         subcategory = SUBCATEGORY_COORDS_WAYPOINTS
     )
@@ -902,7 +904,7 @@ object HyChatterConfig : Config(
         //name =
         //? else
         title =
-            "Time",
+            "Waypoint Time (seconds)",
         min = 0f,
         max = 120f,
         //? if forge
@@ -924,8 +926,8 @@ object HyChatterConfig : Config(
         //name =
         //? else
         title =
-            "Non Speech Cooldown",
-        description = "Show the amount of time remaining until you can speak if you are a non.\nExample: Your freedom of speech is on cooldown. Please wait 3 more seconds.",
+            "Chat Cooldown Timer",
+        description = "If you have no rank, show how long until you can chat again.\nExample: Your freedom of speech is on cooldown. Please wait 3 more seconds.",
         category = CATEGORY_COOLDOWN
     )
     var preventNonCooldown = false
@@ -1443,8 +1445,8 @@ object HyChatterConfig : Config(
         //name =
         //? else
         title =
-            "Popup Duration",
-        description = "Seconds a popup stays on screen before it expires.",
+            "Popup Duration (seconds)",
+        description = "How long a popup stays on screen before it expires.",
         min = 3f, max = 60f,
         //? if forge
         //step = 1,
@@ -1522,7 +1524,7 @@ object HyChatterConfig : Config(
         //? if forge
         //name =
         //? else
-        title = "INC Ping",
+        title = "Alert on 'inc' in Chat",
         description = "Play a sound when someone types 'inc' in chat.",
         category = CATEGORY_NOTIFIERS,
         subcategory = SUBCATEGORY_SOCIAL_PINGS
