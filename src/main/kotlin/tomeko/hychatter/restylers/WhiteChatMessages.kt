@@ -8,7 +8,9 @@ import net.minecraft.util.IChatComponent as Component
 /*import net.fabricmc.fabric.api.client.message.v1.ClientReceiveMessageEvents
 import net.minecraft.ChatFormatting
 import net.minecraft.network.chat.Component
-import net.minecraft.network.chat.MutableComponent
+import net.minecraft.network.chat.FormattedText
+import net.minecraft.network.chat.Style
+import java.util.Optional
 *///?}
 
 import tomeko.hychatter.config.HyChatterConfig
@@ -23,12 +25,48 @@ object WhiteChatMessages {
         ClientReceiveMessageEvents.MODIFY_GAME.register(::onChatReceive)
     }
 
+    //? if !1.8.9 {
+    /*private fun whitenPrivateMessage(message: Component): Component? {
+        val result = Component.empty()
+        var colonPassed = false
+
+        fun whiten(style: Style): Style =
+            if (style.color?.value == 0xAAAAAA) style.withColor(ChatFormatting.WHITE) else style
+
+        message.visit(FormattedText.StyledContentConsumer<Unit> { style, text ->
+            if (text.isEmpty()) return@StyledContentConsumer Optional.empty()
+
+            if (colonPassed) {
+                result.append(Component.literal(text).setStyle(whiten(style)))
+                return@StyledContentConsumer Optional.empty()
+            }
+
+            val colonIndex = text.indexOf(':')
+            if (colonIndex < 0) {
+                result.append(Component.literal(text).setStyle(style))
+                return@StyledContentConsumer Optional.empty()
+            }
+
+            if (colonIndex > 0)
+                result.append(Component.literal(text.substring(0, colonIndex)).setStyle(style))
+            result.append(Component.literal(":").withStyle(ChatFormatting.WHITE))
+            if (colonIndex + 1 < text.length)
+                result.append(Component.literal(text.substring(colonIndex + 1)).setStyle(whiten(style)))
+
+            colonPassed = true
+            Optional.empty()
+        }, message.style)
+
+        return if (colonPassed) result else null
+    }
+    *///?}
+
     private fun onChatReceive(message: Component, fromActionBar: Boolean): Component {
         if (fromActionBar || !HypixelPackets.onHypixel) return message
 
         val unformattedMessage =
-            //? if 1.8.9
-            message.unformattedText.removeFormatting()
+        //? if 1.8.9
+        message.unformattedText.removeFormatting()
             //? else
             //message.string.removeFormatting()
 
@@ -39,101 +77,60 @@ object WhiteChatMessages {
                     || unformattedMessage.startsWith("Voicemail ")
                     || unformattedMessage.startsWith("PM"))
         ) {
+            //? if 1.8.9 {
             val n = message.siblings.size
             if (n < 1) return message
 
             val newMessage =
-                //? if 1.8.9
                 ChatComponentText(if (unformattedMessage.startsWith("From ")) "From " else if (unformattedMessage.startsWith("To ")) "To " else if (unformattedMessage.startsWith("Voicemail ")) "Voicemail " else "PM > ")
-                //? else
-                //message.plainCopy().withStyle(ChatFormatting.LIGHT_PURPLE)
-
-            //? if 1.8.9
             newMessage.chatStyle.color = EnumChatFormatting.LIGHT_PURPLE
 
             var colonPassed = false
             for (i in 0 until n - 1) {
                 val siblingComponent = message.siblings[i]
-                val sibling =
-                    //? if 1.8.9
-                    siblingComponent.unformattedText
-                    //? else
-                    //siblingComponent.string
+                val sibling = siblingComponent.unformattedText
 
                 if (!colonPassed && sibling.contains(":")) {
                     val colonIndex = sibling.indexOf(":")
 
                     if (colonIndex > 0) {
-                        //? if 1.8.9 {
                         val beforeColon =
                             ChatComponentText(sibling.substring(0, colonIndex))
                         beforeColon.chatStyle =
                             siblingComponent.chatStyle.createShallowCopy()
                         newMessage.appendSibling(beforeColon)
-                        //?} else {
-                        /*newMessage.append(
-                            Component.literal(
-                                sibling.substring(0, colonIndex)
-                            ).setStyle(siblingComponent.style)
-                        )
-                        *///?}
                     }
 
-                    //? if 1.8.9 {
                     val colon = ChatComponentText(":")
                     colon.chatStyle.color = EnumChatFormatting.WHITE
                     newMessage.appendSibling(colon)
-                    //?} else {
-                    /*newMessage.append(
-                        Component.literal(":")
-                            .withStyle(ChatFormatting.WHITE)
-                    )
-                    *///?}
 
                     if (colonIndex + 1 <= sibling.length - 1) {
-                        //? if 1.8.9 {
                         val afterColon =
                             ChatComponentText(sibling.substring(colonIndex + 1))
                         afterColon.chatStyle =
                             siblingComponent.chatStyle.createShallowCopy()
                         newMessage.appendSibling(afterColon)
-                        //?} else {
-                        /*newMessage.append(
-                            Component.literal(
-                                sibling.substring(colonIndex + 1)
-                            ).setStyle(siblingComponent.style)
-                        )
-                        *///?}
                     }
 
                     colonPassed = true
                     continue
                 }
 
-                //? if 1.8.9
                 newMessage.appendSibling(siblingComponent.createCopy())
-                //? else
-                //newMessage.append(siblingComponent)
             }
 
             if (!colonPassed) return message
 
-            //? if 1.8.9 {
             val lastSibling = message.siblings[n - 1].createCopy()
             if (lastSibling.chatStyle.color == EnumChatFormatting.GRAY)
                 lastSibling.chatStyle.color = EnumChatFormatting.WHITE
             newMessage.appendSibling(lastSibling)
-            //?} else {
-            /*val actualMessage = message.siblings[n - 1].copy()
-            newMessage.append(
-                if (actualMessage.style.color != null && actualMessage.style.color?.value == 0xAAAAAA)
-                    actualMessage.withStyle(ChatFormatting.WHITE)
-                else
-                    actualMessage
-            )
-            *///?}
 
             return newMessage
+            //?} else {
+            /*return whitenPrivateMessage(message) ?: message
+            *///?}
         }
 
         //? if 1.8.9 {
