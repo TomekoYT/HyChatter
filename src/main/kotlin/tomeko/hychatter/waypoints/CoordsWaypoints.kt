@@ -21,7 +21,7 @@ object CoordsWaypoints {
     }
 
     private fun onChatReceive(component: Component, fromActionBar: Boolean) {
-        if (fromActionBar || !HyChatterConfig.coordsWaypointsEnabled) return
+        if (fromActionBar || !HyChatterConfig.enabled || !HyChatterConfig.coordsWaypointsEnabled) return
 
         val message =
             //? if 1.8.9 {

@@ -15,7 +15,7 @@ object LineSeparators {
     //? if 1.8.9 {
     @JvmStatic
     fun process(lines: List<IChatComponent>): List<IChatComponent> {
-        if (!HyChatterConfig.lineBreakerTrim) return lines
+        if (!HyChatterConfig.enabled || !HyChatterConfig.lineBreakerTrim) return lines
         return trim(lines) { EnumChatFormatting.getTextWithoutFormattingCodes(it.unformattedText) }
     }
 
@@ -24,7 +24,7 @@ object LineSeparators {
 
     @JvmStatic
     fun clean(formattedText: String): String {
-        if (!HyChatterConfig.cleanLineSeparator) return formattedText
+        if (!HyChatterConfig.enabled || !HyChatterConfig.cleanLineSeparator) return formattedText
         val mc = Minecraft.getMinecraft()
         val chatWidth = mc.ingameGUI.chatGUI.chatWidth
         if (chatWidth != cachedChatWidth) {
@@ -45,6 +45,7 @@ object LineSeparators {
     //?} else {
     /*@JvmStatic
     fun process(lines: List<FormattedCharSequence>, maxWidth: Int): List<FormattedCharSequence> {
+        if (!HyChatterConfig.enabled) return lines
         val trimmed = if (HyChatterConfig.lineBreakerTrim) trim(lines, ::plain) else lines
         if (!HyChatterConfig.cleanLineSeparator) return trimmed
         return trimmed.map { if (isSeparator(plain(it))) clean(it, maxWidth) else it }

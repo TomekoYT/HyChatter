@@ -25,7 +25,7 @@ object NameAutocomplete {
 
         ClientSendMessageEvents.COMMAND.register(::onCommandSend)
         HypixelModAPI.getInstance().createHandler(ClientboundHelloPacket::class.java) {
-            if (HyChatterConfig.autocompletePlayerNames) GuildMembers.refresh()
+            if (HyChatterConfig.enabled && HyChatterConfig.autocompletePlayerNames) GuildMembers.refresh()
         }
         //? if 1.8.9
         ClientTickEvents.END_CLIENT_TICK.register(::onClientTick)
