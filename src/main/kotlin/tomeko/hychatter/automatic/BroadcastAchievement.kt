@@ -18,6 +18,7 @@ import kotlin.text.get
 
 object BroadcastAchievement {
     private val achievements = mutableSetOf<String>()
+    private val LEADING_FORMATTING = Regex("(?:§.|\\s)*§?")
 
     fun register() {
         ClientReceiveMessageEvents.GAME.register(::onGameReceive)
@@ -32,6 +33,7 @@ object BroadcastAchievement {
             /*message.string
             *///?}
         LanguageData.ACHIEVEMENT_UNLOCKED.find(text)?.let { match ->
+            if (!LEADING_FORMATTING.matches(text.substring(0, match.range.first))) return@let
             val achievement = match.groups["achievement"]?.value ?: return@let
             achievements.add(achievement)
             //? if 1.8.9

@@ -35,6 +35,7 @@ object SilentRemoval {
             //?} else {
             /*message.string
             *///?}
+        if (text.contains(": ")) return
         val match = LanguageData.PLAYER_CONNECTION_STATUS.find(text) ?: return
         val status = match.groups["status"]?.value ?: return
         if (status != "left") return

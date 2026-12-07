@@ -45,6 +45,7 @@ object AutoChatSwapper {
         if (!HyChatterConfig.chatSwapper) return true
 
         val stripped = text.removeFormatting()
+        if (stripped.contains(": ")) return true
         if (stripped.matches(LanguageData.AUTO_CHAT_SWAPPER_PARTY_LEAVE)) {
             preventChannelMessageUntil = System.currentTimeMillis() + 20_000L
             when (HyChatterConfig.chatSwapperReturnChannel) {

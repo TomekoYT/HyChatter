@@ -105,13 +105,16 @@ object AutoGG {
     }
 
     private fun hasGameEnded(message: String): Boolean {
-        if (!gameEnded && message.matches(LanguageData.GAME_END)) {
+        if (!gameEnded && !isPlayerChat(message) && message.matches(LanguageData.GAME_END)) {
             gameEnded = true
             return true
         }
 
         return HyChatterConfig.casualAutoGG && LanguageData.CASUAL_GAME_END.matches(message)
     }
+
+    private fun isPlayerChat(message: String): Boolean =
+        message.isNotEmpty() && !message[0].isWhitespace() && !message.startsWith("1st") && message.contains(": ")
 
     private fun randomCase(message: String): String {
         if (!HyChatterConfig.autoGGRandomCase) {

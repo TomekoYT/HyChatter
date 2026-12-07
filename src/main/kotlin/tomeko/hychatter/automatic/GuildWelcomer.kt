@@ -34,6 +34,7 @@ object GuildWelcomer {
             //?} else {
             /*message.string
         *///?}
+        if (text.contains(": ")) return
 
         val match = LanguageData.GUILD_JOIN.find(text) ?: return
         val player = match.groups["player"]?.value ?: return
