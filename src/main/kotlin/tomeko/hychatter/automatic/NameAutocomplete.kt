@@ -40,7 +40,19 @@ object NameAutocomplete {
     fun complete(input: String, cursor: Int): AutocompleteCore.Completion? {
         if (!active) return null
 
-        return AutocompleteCore.complete(input, cursor, GuildMembers.members() + NameHistory.names())
+        return AutocompleteCore.complete(input, cursor, TabListNames.names() + GuildMembers.members() + NameHistory.names())
+    }
+
+    fun completeArgument(input: String, cursor: Int): AutocompleteCore.Completion? {
+        if (!active) return null
+
+        val before = input.substring(0, cursor.coerceIn(0, input.length))
+        val start = before.lastIndexOf(' ') + 1
+        if (!before.startsWith("/") || start == 0) return null
+
+        val partial = before.substring(start).lowercase()
+        val options = TabListNames.names().filter { it.lowercase().startsWith(partial) }.sortedWith(String.CASE_INSENSITIVE_ORDER)
+        return AutocompleteCore.Completion(start, before.length, options)
     }
 
     //? if 1.8.9 {

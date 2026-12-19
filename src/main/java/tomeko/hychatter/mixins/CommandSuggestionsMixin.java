@@ -1,7 +1,8 @@
 package tomeko.hychatter.mixins;
 
 //? if fabric {
-/*import com.mojang.brigadier.ParseResults;
+/*import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
+import com.mojang.brigadier.ParseResults;
 import com.mojang.brigadier.context.StringRange;
 import com.mojang.brigadier.suggestion.Suggestion;
 import com.mojang.brigadier.suggestion.Suggestions;
@@ -55,6 +56,25 @@ abstract class CommandSuggestionsMixin {
         this.pendingSuggestions = CompletableFuture.completedFuture(suggestions);
         this.updateUsageInfo(this.currentParse, suggestions);
         ci.cancel();
+    }
+
+    @ModifyExpressionValue(
+            method = "updateCommandInfo",
+            at = @At(value = "INVOKE", target = "Lcom/mojang/brigadier/CommandDispatcher;getCompletionSuggestions(Lcom/mojang/brigadier/ParseResults;I)Ljava/util/concurrent/CompletableFuture;")
+    )
+    private CompletableFuture<Suggestions> hychatter$completeArgumentNames(CompletableFuture<Suggestions> original) {
+        AutocompleteCore.Completion completion = NameAutocomplete.INSTANCE.completeArgument(this.input.getValue(), this.input.getCursorPosition());
+        if (completion == null || completion.getOptions().isEmpty()) {
+            return original;
+        }
+
+        StringRange range = StringRange.between(completion.getStart(), completion.getEnd());
+        List<Suggestion> list = new ArrayList<>();
+        for (String option : completion.getOptions()) {
+            list.add(new Suggestion(range, option));
+        }
+        Suggestions names = new Suggestions(range, list);
+        return original.thenApply(suggestions -> suggestions.isEmpty() ? names : suggestions);
     }
 }
 *///?}

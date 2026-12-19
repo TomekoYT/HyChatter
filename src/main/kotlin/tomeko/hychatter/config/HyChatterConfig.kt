@@ -730,7 +730,7 @@ object HyChatterConfig : Config(
         //? else
         title =
             "Auto-Complete Player Names",
-        description = "Allows tab completion of player names in /msg, /w, /p and other party commands, from your guild members and people you message or party with.\nGuild members are fetched from api.sk1er.club using your UUID. Use /delname to forget a name.",
+        description = "Tab completes player names from the tab list, your guild, and people you message or party with.\nGuild members are fetched from api.sk1er.club. Use /delname to forget a name.",
         category = CATEGORY_AUTOMATIC, subcategory = SUBCATEGORY_SOCIAL
     )
     var autocompletePlayerNames = true
