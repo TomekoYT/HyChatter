@@ -40,7 +40,7 @@ object NameHistory {
     fun names(): List<String> = entries.values.map { it.name }
 
     fun capture(command: String) {
-        for (name in AutocompleteCore.extractUsernames(command)) remember(name)
+        for (name in HypixelCommands.rememberedNames(command)) remember(name)
     }
 
     private fun remember(name: String) {
