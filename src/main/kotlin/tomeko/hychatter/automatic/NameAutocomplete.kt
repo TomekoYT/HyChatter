@@ -2,9 +2,7 @@ package tomeko.hychatter.automatic
 
 import net.minecraft.client.Minecraft
 //? if 1.8.9 {
-import net.minecraft.client.gui.GuiChat
 import tomeko.hychatter.event.ClientSendMessageEvents
-import tomeko.hychatter.event.ClientTickEvents
 //?} else {
 /*import net.fabricmc.fabric.api.client.message.v1.ClientSendMessageEvents
 *///?}
@@ -28,8 +26,6 @@ object NameAutocomplete {
             //? if fabric
             //HypixelCommands.refresh()
         }
-        //? if 1.8.9
-        ClientTickEvents.END_CLIENT_TICK.register(::onClientTick)
     }
 
     private fun onCommandSend(command: String) {
@@ -58,27 +54,4 @@ object NameAutocomplete {
 
     // Hypixel NPCs use UUID v2
     private fun isNpc(id: UUID?): Boolean = id?.version() == 2
-
-    //? if 1.8.9 {
-    private var pendingScreen: GuiChat? = null
-    private var pendingOptions: Array<String>? = null
-
-    fun completeTab(screen: GuiChat, textBeforeCursor: String, word: String): Boolean {
-        val options = HypixelCommands.complete(textBeforeCursor)
-        if (options.isNullOrEmpty()) return false
-
-        pendingScreen = screen
-        pendingOptions = options.toTypedArray()
-        return true
-    }
-
-    private fun onClientTick(mc: Minecraft) {
-        val screen = pendingScreen ?: return
-        val options = pendingOptions ?: return
-        pendingScreen = null
-        pendingOptions = null
-
-        if (mc.currentScreen === screen) screen.onAutocompleteResponse(options)
-    }
-    //?}
 }
