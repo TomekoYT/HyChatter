@@ -26,14 +26,11 @@ import net.minecraft.util.EnumChatFormatting
 /*import net.minecraft.ChatFormatting
 import net.minecraft.network.chat.Component
 *///?}
-import com.google.gson.JsonParser
 import net.minecraft.client.Minecraft
 import tomeko.hychatter.config.HyChatterConfig
-import tomeko.hychatter.utils.Debug
 import tomeko.hychatter.utils.HypixelPackets
-import java.net.URI
+import tomeko.hychatter.utils.RemoteData
 import java.util.Locale
-import kotlin.concurrent.thread
 
 object PlayCommand
 //? if forge
@@ -43,18 +40,9 @@ object PlayCommand
     @Volatile private var gameList: List<String> = emptyList()
 
     fun register() {
-        thread(isDaemon = true) {
-            try {
-                val json =
-                    //? if 1.8.9
-                    JsonParser().parse(URI.create("https://data-v2.polyfrost.org/hytils/game_aliases.json").toURL().readText())
-                    //? else
-                    //JsonParser.parseString(URI.create("https://data-v2.polyfrost.org/hytils/game_aliases.json").toURL().readText())
-                games = json.asJsonObject.entrySet().associate { it.key to it.value.asString }
-                gameList = (games.keys + games.values).distinct()
-            } catch (e: Exception) {
-                Debug.forceLog("Failed to fetch /play game list: $e")
-            }
+        RemoteData.load("game_aliases.json") { json ->
+            games = json.entrySet().associate { it.key to it.value.asString }
+            gameList = (games.keys + games.values).distinct()
         }
 
         //? if forge {
