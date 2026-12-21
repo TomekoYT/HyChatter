@@ -47,11 +47,12 @@ object WhiteChatMessages {
                 return@StyledContentConsumer Optional.empty()
             }
 
+            val colonEnd = if (text.getOrNull(colonIndex + 1) == ' ') colonIndex + 2 else colonIndex + 1
             if (colonIndex > 0)
                 result.append(Component.literal(text.substring(0, colonIndex)).setStyle(style))
-            result.append(Component.literal(":").withStyle(ChatFormatting.WHITE))
-            if (colonIndex + 1 < text.length)
-                result.append(Component.literal(text.substring(colonIndex + 1)).setStyle(whiten(style)))
+            result.append(Component.literal(text.substring(colonIndex, colonEnd)).withStyle(ChatFormatting.WHITE))
+            if (colonEnd < text.length)
+                result.append(Component.literal(text.substring(colonEnd)).setStyle(whiten(style)))
 
             colonPassed = true
             Optional.empty()
@@ -92,6 +93,7 @@ object WhiteChatMessages {
 
                 if (!colonPassed && sibling.contains(":")) {
                     val colonIndex = sibling.indexOf(":")
+                    val colonEnd = if (sibling.getOrNull(colonIndex + 1) == ' ') colonIndex + 2 else colonIndex + 1
 
                     if (colonIndex > 0) {
                         val beforeColon =
@@ -101,13 +103,13 @@ object WhiteChatMessages {
                         newMessage.appendSibling(beforeColon)
                     }
 
-                    val colon = ChatComponentText(":")
+                    val colon = ChatComponentText(sibling.substring(colonIndex, colonEnd))
                     colon.chatStyle.color = EnumChatFormatting.WHITE
                     newMessage.appendSibling(colon)
 
-                    if (colonIndex + 1 <= sibling.length - 1) {
+                    if (colonEnd < sibling.length) {
                         val afterColon =
-                            ChatComponentText(sibling.substring(colonIndex + 1))
+                            ChatComponentText(sibling.substring(colonEnd))
                         afterColon.chatStyle =
                             siblingComponent.chatStyle.createShallowCopy()
                         newMessage.appendSibling(afterColon)
