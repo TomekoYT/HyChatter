@@ -46,7 +46,7 @@ object GuildMembers {
             connection.connectTimeout = 10000
             connection.readTimeout = 10000
             connection.useCaches = false
-            connection.setRequestProperty("User-Agent", "${Constants.MOD_NAME} ${Constants.MOD_VERSION}")
+            connection.setRequestProperty("User-Agent", Constants.MOD_NAME)
             if (connection.responseCode != HttpURLConnection.HTTP_OK) return emptySet()
             AutocompleteCore.parseMembers(connection.inputStream.use { String(it.readBytes(), StandardCharsets.UTF_8) })
         } catch (e: Exception) {

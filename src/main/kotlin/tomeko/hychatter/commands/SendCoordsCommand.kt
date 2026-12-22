@@ -26,7 +26,7 @@ import tomeko.hychatter.utils.HypixelPackets
 
 object SendCoordsCommand
 //? if 1.8.9 {
-: CommandBase()
+    : CommandBase()
 //?}
 {
     private const val COMMAND_NAME = "sendcoords"
@@ -57,8 +57,8 @@ object SendCoordsCommand
         "/$COMMAND_NAME <all/party/guild>"
 
     override fun processCommand(sender: ICommandSender, args: Array<String>) {
-    sendCoords(args.joinToString(" "))
-}
+        sendCoords(args.joinToString(" "))
+    }
 
     override fun getRequiredPermissionLevel(): Int = 0
     //?}
@@ -69,11 +69,6 @@ object SendCoordsCommand
             if (isMode(first)) args.substringAfter(" ", "")
             else args
 
-        val prefix = convertToPrefix(
-            if (isMode(first)) first
-            else convertToMode(HyChatterConfig.sendcoordsMode)
-        )
-
         //? if 1.8.9 {
         val player: EntityPlayerSP = Minecraft.getMinecraft().thePlayer
         //?} else {
@@ -81,31 +76,35 @@ object SendCoordsCommand
         *///?}
 
         val x =
-        //? if 1.8.9 {
-        player.posX.toInt()
-            //?} else {
-            /*player.x.toInt()
-        *///?}
+            //? if 1.8.9 {
+            player.posX.toInt()
+        //?} else {
+        /*player.x.toInt()
+    *///?}
 
         val y =
-        //? if 1.8.9 {
-        player.posY.toInt()
-            //?} else {
-            /*player.y.toInt()
-        *///?}
+            //? if 1.8.9 {
+            player.posY.toInt()
+        //?} else {
+        /*player.y.toInt()
+    *///?}
 
         val z =
-        //? if 1.8.9 {
-        player.posZ.toInt()
-            //?} else {
-            /*player.z.toInt()
-        *///?}
+            //? if 1.8.9 {
+            player.posZ.toInt()
+        //?} else {
+        /*player.z.toInt()
+    *///?}
 
         var message = "x: $x, y: $y, z: $z"
-        if (!text.isEmpty()) message += " | $text"
+        if (text.isNotEmpty()) message += " | $text"
 
         if (HypixelPackets.onHypixel) {
-            message = "$prefix $message"
+            if (isMode(first)) {
+                message = "${convertToPrefix(first)} $message"
+            } else if(HyChatterConfig.sendcoordsMode != 0) {
+                message = "${convertToPrefix(convertToMode(HyChatterConfig.sendcoordsMode))} $message"
+            }
         }
 
         //? if 1.8.9 {
@@ -119,9 +118,9 @@ object SendCoordsCommand
         return string == "all" || string == "party" || string == "guild"
     }
 
-    private fun convertToMode(dropdown: Int) : String = when(dropdown) {
-        1 -> "party"
-        2 -> "guild"
+    private fun convertToMode(dropdown: Int): String = when (dropdown) {
+        2 -> "party"
+        3 -> "guild"
         else -> "all"
     }
 

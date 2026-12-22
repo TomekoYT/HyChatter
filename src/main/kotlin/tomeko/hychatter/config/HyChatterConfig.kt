@@ -537,6 +537,7 @@ object HyChatterConfig : Config(
             "Default Mode",
         description = "Set default /sendcoords command mode",
         options = [
+            "Current",
             "All",
             "Party",
             "Guild"
@@ -544,7 +545,7 @@ object HyChatterConfig : Config(
         category = CATEGORY_WAYPOINTS,
         subcategory = SUBCATEGORY_SENDCOORDS_COMMAND
     )
-    var sendcoordsMode = 1
+    var sendcoordsMode = 2
 
 
     private const val SUBCATEGORY_COORDS_WAYPOINTS = "Coords Waypoints"
@@ -1099,6 +1100,5 @@ object HyChatterConfig : Config(
         category = CATEGORY_DEBUG
     )
     var debugModeEnabled = false
-        //? if !forge
         get() = enabled && field
 }
