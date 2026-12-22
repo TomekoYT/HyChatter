@@ -89,6 +89,7 @@ object RequestPopups {
             //?} else {
             /*message.string.removeFormatting()
             *///?}
+        if (text.contains(": ")) return
 
         for (request in requests) {
             val match = request.regex().find(text) ?: continue

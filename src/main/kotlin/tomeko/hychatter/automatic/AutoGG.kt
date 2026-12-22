@@ -114,7 +114,7 @@ object AutoGG {
     }
 
     private fun isPlayerChat(message: String): Boolean =
-        message.isNotEmpty() && !message[0].isWhitespace() && !message.startsWith("1st") && message.contains(": ")
+        message.isNotEmpty() && !message[0].isWhitespace() && !message.startsWith("1st ") && message.contains(": ")
 
     private fun randomCase(message: String): String {
         if (!HyChatterConfig.autoGGRandomCase) {

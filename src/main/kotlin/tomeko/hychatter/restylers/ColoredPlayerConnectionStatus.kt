@@ -27,12 +27,14 @@ object ColoredPlayerConnectionStatus {
     private fun onGameMessage(component: Component, fromActionBar: Boolean): Component {
         if (fromActionBar || !HyChatterConfig.coloredStatuses || !HypixelPackets.onHypixel) return component
 
-        val match = LanguageData.PLAYER_CONNECTION_STATUS.find(
+        val text =
             //? if 1.8.9
             component.unformattedText
             //? else
             //component.string
-        ) ?: return component
+        if (text.contains(": ")) return component
+
+        val match = LanguageData.PLAYER_CONNECTION_STATUS.find(text) ?: return component
         val status = match.groups["status"]?.value ?: return component
         val isJoin = status == "joined"
 

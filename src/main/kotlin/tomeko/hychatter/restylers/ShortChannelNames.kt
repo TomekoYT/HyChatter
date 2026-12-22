@@ -24,10 +24,16 @@ object ShortChannelNames {
     private fun onGameMessage(message: Component, fromActionBar: Boolean): Component {
         if (fromActionBar || !HyChatterConfig.shortChannelNames || !HypixelPackets.onHypixel) return message
 
+        val text =
+            //? if 1.8.9
+            message.unformattedText
+            //? else
+            //message.string
+
         var result = message
         result = restyle(result, LanguageData.PARTY_CHANNEL, "§9P")
         result = restyle(result, LanguageData.GUILD_CHANNEL, "§2G")
-        result = restyle(result, LanguageData.FRIEND_CHANNEL, "§aF")
+        if (!text.contains(": ")) result = restyle(result, LanguageData.FRIEND_CHANNEL, "§aF")
         result = restyle(result, LanguageData.OFFICER_CHANNEL, "§3O")
         return result
     }
