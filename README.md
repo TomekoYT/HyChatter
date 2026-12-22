@@ -160,5 +160,6 @@ Minecraft mod for Hypixel adding chat related features like autogg, chat coordin
 
 - [Wyvest](https://github.com/Wyvest) - Auto AFK Reply, Auto Chat Swapper, Limbo PM Ding, `/play` command, Line Separators, Popup Events, Config descriptions improvements
 - [kimoVoid](https://github.com/kimoVoid) - AutoGG improvements
-- [Saad Nadeem](https://github.com/saadndm) - Startup optimizations, Name History, Chat Separator Trimmer and `/play` command improvements
+- [Saad Nadeem](https://github.com/saadndm) - Startup optimizations, Name History, Chat Separator Trimmer and `/play` command improvements, command tab completion improvements
 - [Luna](https://github.com/lunaynx) - OneConfig mod toggle support
+- [DirectivesMods](https://github.com/DirectivesMods) - Chatting integration, White Private Messages improvements
