@@ -12,7 +12,10 @@ import org.lwjgl.opengl.GL11
 import com.mojang.blaze3d.vertex.VertexConsumer
 import com.mojang.math.Axis
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents
-import net.fabricmc.fabric.api.client.rendering.v1.level.LevelRenderContext
+//? if >= 26.4
+//import net.fabricmc.fabric.api.client.rendering.v1.level.LevelSubmitContext
+//? else
+import net.fabricmc.fabric.api.client.rendering.v1.level.LevelRenderContext as LevelSubmitContext
 import net.fabricmc.fabric.api.client.rendering.v1.level.LevelRenderEvents
 import net.minecraft.client.Minecraft
 import net.minecraft.client.gui.Font
@@ -73,11 +76,13 @@ object WaypointRenderer {
     val waypoints: MutableList<Waypoint> = ArrayList()
 
     fun register() {
-        //? if fabric {
-        /*LevelRenderEvents.AFTER_TRANSLUCENT_TERRAIN.register(::onWorldRender)
-        *///?} else {
+        //? if 1.8.9
         LevelRenderEvents.AFTER_ENTITIES.register(::onWorldRender)
-        //?}
+        //? elif >=26.4
+        //LevelRenderEvents.COLLECT_SUBMITS.register(::onWorldRender)
+        //? else
+        //LevelRenderEvents.AFTER_TRANSLUCENT_TERRAIN.register(::onWorldRender)
+
         ClientTickEvents.END_CLIENT_TICK.register(::onTick)
     }
 
@@ -85,10 +90,9 @@ object WaypointRenderer {
         //? if 1.8.9 {
         event: RenderWorldLastEvent
         //?} else {
-        /*context: LevelRenderContext
+        /*context: LevelSubmitContext
         *///?}
     ) {
-        //? if !forge
         if (!HyChatterConfig.enabled) return
 
         for (waypoint in waypoints) {
@@ -120,7 +124,7 @@ object WaypointRenderer {
         //? if 1.8.9 {
         event: RenderWorldLastEvent
         //?} else {
-        /*context: LevelRenderContext
+        /*context: LevelSubmitContext
         *///?}
     ) {
         if (waypoint == null) return
@@ -132,19 +136,19 @@ object WaypointRenderer {
         val viewerX =
         //? if 1.8.9 {
                 Minecraft.getMinecraft().renderViewEntity.let { it.lastTickPosX + (it.posX - it.lastTickPosX) * event.partialTicks }
-                //?} else if >= 26.2 {
+                //?} elif >= 26.2 {
                 /*Minecraft.getInstance().gameRenderer.mainCamera().position().x
             *///?}
         val viewerY =
         //? if 1.8.9 {
                 Minecraft.getMinecraft().renderViewEntity.let { it.lastTickPosY + (it.posY - it.lastTickPosY) * event.partialTicks }
-                //?} else if >= 26.2 {
+                //?} elif >= 26.2 {
                 /*Minecraft.getInstance().gameRenderer.mainCamera().position().y
             *///?}
         val viewerZ =
         //? if 1.8.9 {
                 Minecraft.getMinecraft().renderViewEntity.let { it.lastTickPosZ + (it.posZ - it.lastTickPosZ) * event.partialTicks }
-                //?} else if >= 26.2 {
+                //?} elif >= 26.2 {
                 /*Minecraft.getInstance().gameRenderer.mainCamera().position().z
             *///?}
         val renderX = waypoint.pos.x - viewerX
@@ -290,7 +294,7 @@ object WaypointRenderer {
     GlStateManager.enableTexture2D()
     GlStateManager.disableBlend()
     GlStateManager.popMatrix()
-    //?} else if >= 26.2 {
+    //?} elif >= 26.2 {
         /*}
         matrices.popPose()
         *///?}
@@ -457,7 +461,7 @@ object WaypointRenderer {
         //? if 1.8.9 {
         tessellator.draw()
         GlStateManager.popMatrix()
-        //?} else if >= 26.2 {
+        //?} elif >= 26.2 {
         /*}
         matrices.popPose()
         *///?}

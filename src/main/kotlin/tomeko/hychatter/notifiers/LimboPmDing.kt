@@ -29,10 +29,17 @@ object LimboPmDing {
             Minecraft.getMinecraft().thePlayer?.playSound("random.orb", 1f, 1f)
         }
         //?} else {
-        /*val isPrivateMessage = message.visit({ style, text ->
-            if (text.isEmpty()) Optional.empty()
+        /*val firstSegmentMatches = { style: Style, text: String ->
+            if (text.isEmpty()) Optional.empty<Boolean>()
             else Optional.of(text.startsWith("From ") && style.color == TextColor.fromLegacyFormat(ChatFormatting.LIGHT_PURPLE))
-        }, Style.EMPTY).orElse(false)
+        }
+
+        //? if >=26.4 {
+        /*val isPrivateMessage = message.visitUnbounded(firstSegmentMatches, Style.EMPTY).orElse(false) ?: false
+        *///?} else {
+        val isPrivateMessage = message.visit(firstSegmentMatches, Style.EMPTY).orElse(false) ?: false
+        //?}
+
         if (isPrivateMessage) {
             Minecraft.getInstance().player?.playSound(SoundEvents.EXPERIENCE_ORB_PICKUP, 1f, 1f)
         }

@@ -35,7 +35,6 @@ object RequestPopups {
     )
 
     private class Pending(val accept: String, val deny: String?, val expires: Long) {
-        //? if !forge
         lateinit var notification: Notification
     }
 
@@ -110,7 +109,9 @@ object RequestPopups {
         if (HyChatterConfig.popupPing) {
             //? if 1.8.9 {
             Minecraft.getMinecraft().soundHandler.playSound(PositionedSoundRecord.create(ResourceLocation("note.pling"), 2f))
-            //?} else {
+            //?} else if >=26.4 {
+            /*Minecraft.getInstance().soundManager.play(SimpleSoundInstance.forUI(SoundEvents.NOTE_BLOCK_PLING, 2f, 0.25f))
+            *///?} else {
             /*Minecraft.getInstance().soundManager.play(SimpleSoundInstance.forUI(SoundEvents.NOTE_BLOCK_PLING, 2f))
             *///?}
         }

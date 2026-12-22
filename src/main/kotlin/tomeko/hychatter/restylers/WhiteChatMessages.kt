@@ -25,7 +25,7 @@ object WhiteChatMessages {
         ClientReceiveMessageEvents.MODIFY_GAME.register(::onChatReceive)
     }
 
-    //? if !1.8.9 {
+    //? if fabric {
     /*private fun whitenPrivateMessage(message: Component): Component? {
         val result = Component.empty()
         var colonPassed = false
@@ -33,6 +33,9 @@ object WhiteChatMessages {
         fun whiten(style: Style): Style =
             if (style.color?.value == 0xAAAAAA) style.withColor(ChatFormatting.WHITE) else style
 
+        //? if >=26.4
+        //message.visitUnbounded(FormattedText.StyledContentConsumer<Unit> { style, text ->
+        //? else
         message.visit(FormattedText.StyledContentConsumer<Unit> { style, text ->
             if (text.isEmpty()) return@StyledContentConsumer Optional.empty()
 
