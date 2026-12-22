@@ -31,10 +31,10 @@ object ShortChannelNames {
             //message.string
 
         var result = message
-        result = restyle(result, LanguageData.PARTY_CHANNEL, "§9P")
-        result = restyle(result, LanguageData.GUILD_CHANNEL, "§2G")
-        if (!text.contains(": ")) result = restyle(result, LanguageData.FRIEND_CHANNEL, "§aF")
-        result = restyle(result, LanguageData.OFFICER_CHANNEL, "§3O")
+        result = restyle(result, LanguageData.PARTY_CHANNEL, "§9P §8>")
+        result = restyle(result, LanguageData.GUILD_CHANNEL, "§2G >")
+        if (!text.contains(": ")) result = restyle(result, LanguageData.FRIEND_CHANNEL, "§aF >")
+        result = restyle(result, LanguageData.OFFICER_CHANNEL, "§3O >")
         return result
     }
 
@@ -54,7 +54,7 @@ object ShortChannelNames {
             return ChatComponentText("").also { result ->
                 for (sibling in message.siblings) {
                     val modifiedSibling = regex.find(sibling.formattedText)?.let {
-                        ChatComponentText("$prefix > ${it.groupValues[1]}")
+                        ChatComponentText("$prefix ${it.groupValues[1]}")
                     } ?: sibling
 
                     result.appendSibling(modifiedSibling)
@@ -62,7 +62,7 @@ object ShortChannelNames {
             }
         }
 
-        return ChatComponentText("$prefix > ").also { result ->
+        return ChatComponentText("$prefix ").also { result ->
             message.siblings.forEach { result.appendSibling(it) }
         }
         //?} else {
@@ -70,14 +70,14 @@ object ShortChannelNames {
             return Component.empty().also { result ->
                 for (sibling in message.siblings) {
                     val modifiedSibling = regex.find(sibling.string)?.let {
-                        Component.literal("$prefix > ${it.groupValues[1]}")
+                        Component.literal("$prefix ${it.groupValues[1]}")
                     } ?: sibling
                     result.append(modifiedSibling)
                 }
             }
         }
 
-        return Component.literal("$prefix > ").also { result ->
+        return Component.literal("$prefix ").also { result ->
             message.siblings.forEach { result.append(it) }
         }
         *///?}

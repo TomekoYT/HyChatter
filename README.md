@@ -58,8 +58,7 @@ Minecraft mod for Hypixel adding chat related features like autogg, chat coordin
 - Broadcast Level Up
 - Guild Welcome Message
 - Thank Watchdog
-- Auto-Complete Play Commands
-- Auto-Complete Player Names
+- Auto-Complete Hypixel Commands
 - /delname Command
 
 ### Waypoints

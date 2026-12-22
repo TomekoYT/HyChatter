@@ -67,7 +67,7 @@ class HyChatter
 
         HyChatterCommand.register()
         DelNameCommand.register()
-        PlayCommand.register()
+        PlayGames.register()
         SendCoordsCommand.register()
 
         HyChatterConfig.register()

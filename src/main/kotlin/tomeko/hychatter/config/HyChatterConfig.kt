@@ -15,6 +15,8 @@ import org.polyfrost.oneconfig.api.config.v1.Config
 import org.polyfrost.oneconfig.api.config.v1.annotations.*
 import org.polyfrost.oneconfig.api.ui.v1.keybind.KeybindHelper
 //?}
+//? if fabric
+//import tomeko.hychatter.automatic.HypixelCommands
 import tomeko.hychatter.notifiers.RequestPopups
 import tomeko.hychatter.utils.Constants
 
@@ -68,6 +70,8 @@ object HyChatterConfig : Config(
                 addDependency(dependency, condition)
             }
         }
+        //? if fabric
+        //for (option in listOf("enabled", "autocompletePlayerNames")) addCallback(option) { HypixelCommands.refresh() }
     }
 
     //? if !forge {
@@ -718,19 +722,8 @@ object HyChatterConfig : Config(
         //name =
         //? else
         title =
-            "Auto-Complete Play Commands",
-        description = "Allows tab completion of /play commands.",
-        category = CATEGORY_AUTOMATIC, subcategory = SUBCATEGORY_SOCIAL
-    )
-    var autocompletePlayCommands = true
-
-    @Switch(
-        //? if forge
-        //name =
-        //? else
-        title =
-            "Auto-Complete Player Names",
-        description = "Allows tab completion of player names in /msg, /w, /p and other party commands, from your guild members and people you message or party with.\nGuild members are fetched from api.sk1er.club using your UUID. Use /delname to forget a name.",
+            "Auto-Complete Hypixel Commands",
+        description = "Allows tab completion of Hypixel commands, including subcommands, player names and /play games.\nGuild members are fetched from api.sk1er.club using your UUID. Use /delname to forget a name.",
         category = CATEGORY_AUTOMATIC, subcategory = SUBCATEGORY_SOCIAL
     )
     var autocompletePlayerNames = true
