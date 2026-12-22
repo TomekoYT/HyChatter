@@ -27,12 +27,8 @@ import net.minecraft.network.chat.Component
 import net.minecraft.resources.Identifier
 import org.joml.Matrix4f
 *///?}
-//? if forge
-//import cc.polyfrost.oneconfig.config.core.OneColor as PolyColor
-//? else {
 import org.polyfrost.compose.render.PolyColor
 import tomeko.hychatter.config.HyChatterConfig
-//?}
 //? if 1.8.9 {
 import tomeko.hychatter.event.ClientTickEvents
 import tomeko.hychatter.event.RenderWorldLastEvent
@@ -138,25 +134,19 @@ object WaypointRenderer {
                 Minecraft.getMinecraft().renderViewEntity.let { it.lastTickPosX + (it.posX - it.lastTickPosX) * event.partialTicks }
                 //?} else if >= 26.2 {
                 /*Minecraft.getInstance().gameRenderer.mainCamera().position().x
-            *///?} else {
-            /*Minecraft.getInstance().gameRenderer.mainCamera.position().x
-*///?}
+            *///?}
         val viewerY =
         //? if 1.8.9 {
                 Minecraft.getMinecraft().renderViewEntity.let { it.lastTickPosY + (it.posY - it.lastTickPosY) * event.partialTicks }
                 //?} else if >= 26.2 {
                 /*Minecraft.getInstance().gameRenderer.mainCamera().position().y
-            *///?} else {
-            /*Minecraft.getInstance().gameRenderer.mainCamera.position().y
-*///?}
+            *///?}
         val viewerZ =
         //? if 1.8.9 {
                 Minecraft.getMinecraft().renderViewEntity.let { it.lastTickPosZ + (it.posZ - it.lastTickPosZ) * event.partialTicks }
                 //?} else if >= 26.2 {
                 /*Minecraft.getInstance().gameRenderer.mainCamera().position().z
-            *///?} else {
-            /*Minecraft.getInstance().gameRenderer.mainCamera.position().z
-*///?}
+            *///?}
         val renderX = waypoint.pos.x - viewerX
         val renderY = waypoint.pos.y - viewerY
         val renderZ = waypoint.pos.z - viewerZ
@@ -197,22 +187,13 @@ object WaypointRenderer {
         )
 
         val textArgb =
-            //? if forge
-            //waypoint.textColor.rgb
-            //? else
             waypoint.textColor.argb
 
         val ownerArgb =
-            //? if forge
-            //waypoint.ownerColor.rgb
-        //? else
-        waypoint.ownerColor.argb
+            waypoint.ownerColor.argb
 
         val distArgb =
-            //? if forge
-            //waypoint.distanceTextColor.rgb
-        //? else
-        waypoint.distanceTextColor.argb
+            waypoint.distanceTextColor.argb
 
         renderWaypointText(
             //? if fabric {
@@ -312,8 +293,6 @@ object WaypointRenderer {
     //?} else if >= 26.2 {
         /*}
         matrices.popPose()
-        *///?} else {
-        /*matrices.popPose()
         *///?}
     }
 
@@ -481,8 +460,6 @@ object WaypointRenderer {
         //?} else if >= 26.2 {
         /*}
         matrices.popPose()
-        *///?} else {
-        /*matrices.popPose()
         *///?}
     }
 

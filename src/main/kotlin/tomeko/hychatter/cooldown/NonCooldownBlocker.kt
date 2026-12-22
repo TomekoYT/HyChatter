@@ -1,9 +1,5 @@
 package tomeko.hychatter.cooldown
 
-//? if forge {
-/*import cc.polyfrost.oneconfig.utils.hypixel.HypixelUtils
-import cc.polyfrost.oneconfig.utils.JsonUtils
-*///?}
 //? if 1.8.9 {
 import net.hypixel.data.rank.PackageRank
 import net.minecraft.client.Minecraft
@@ -61,8 +57,6 @@ object NonCooldownBlocker {
         Minecraft.getMinecraft().thePlayer.addChatMessage(createCooldownMessage(secondsLeft))
         //? elif >= 26.2
         //Minecraft.getInstance().gui.hud.chat.addClientSystemMessage(createCooldownMessage(secondsLeft))
-        //? else
-        //Minecraft.getInstance().gui.chat.addClientSystemMessage(createCooldownMessage(secondsLeft))
         return false
     }
 
@@ -103,85 +97,7 @@ object NonCooldownBlocker {
     *///?}
 
     private fun isNon(): Boolean {
-        //? if forge {
-        /*val mc = Minecraft.getMinecraft()
-        val player = mc.thePlayer ?: return false
-
-        var connection: HttpURLConnection? = null
-
-        return try {
-            val uuid = player.uniqueID.toString().replace("-", "")
-            val username = player.gameProfile.name
-
-            connection = URL("https://api.polyfrost.cc/ursa/v1/hypixel/player/$uuid").openConnection() as HttpURLConnection
-
-            connection.requestMethod = "GET"
-            connection.useCaches = false
-            connection.connectTimeout = 5000
-            connection.readTimeout = 5000
-            connection.doOutput = true
-
-            connection.addRequestProperty(
-                "User-Agent",
-                "Hytils-Reborn"
-            )
-
-            connection.addRequestProperty(
-                "x-ursa-username",
-                username
-            )
-
-            connection.addRequestProperty(
-                "x-ursa-serverid",
-                uuid
-            )
-
-            val response: JsonObject
-
-            connection.inputStream.reader(StandardCharsets.UTF_8).use { reader ->
-                val element = JsonUtils.parseString(reader.readText())
-
-                if (element == null || !element.isJsonObject) {
-                    return false
-                }
-
-                response = element.asJsonObject
-            }
-
-            if (!response.has("player")) {
-                return false
-            }
-
-            val playerData = response.getAsJsonObject("player")
-
-            val rankValues = arrayOf(
-                "rank",
-                "monthlyPackageRank",
-                "newPackageRank",
-                "packageRank"
-            )
-
-            for (rank in rankValues) {
-                if (!playerData.has(rank)) {
-                    continue
-                }
-
-                val value = playerData.get(rank).asString
-
-                if (value != "NONE" && value != "NORMAL") {
-                    return false
-                }
-            }
-
-            true
-        } catch (_: Exception) {
-            false
-        } finally {
-            connection?.disconnect()
-        }
-        *///?} else {
         val rank = HypixelUtils.getPlayerInfo().packageRank
         return (rank.isPresent && rank.get() == PackageRank.NONE)
-        //?}
     }
 }

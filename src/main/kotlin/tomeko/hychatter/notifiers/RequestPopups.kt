@@ -1,14 +1,10 @@
 package tomeko.hychatter.notifiers
 
-//? if forge {
-/*import cc.polyfrost.oneconfig.utils.Notifications
-*///?} else {
 import org.polyfrost.oneconfig.api.notifications.v1.Notification
 import org.polyfrost.oneconfig.api.notifications.v1.NotificationAction
 import org.polyfrost.oneconfig.api.notifications.v1.NotificationType
 import org.polyfrost.oneconfig.api.notifications.v1.Notifications
 import org.polyfrost.oneconfig.api.notifications.v1.NotificationsManager
-//?}
 //? if 1.8.9 {
 import net.minecraft.client.audio.PositionedSoundRecord
 import net.minecraft.util.IChatComponent as Component
@@ -103,22 +99,12 @@ object RequestPopups {
         val durationMs = HyChatterConfig.popupDuration * 1000f
         val p = Pending(request.accept(match), request.deny?.invoke(match), start + durationMs.toLong())
 
-        //? if forge {
-        /*// legacy OneConfig notifications have no buttons, so clicking accepts
-        Notifications.INSTANCE.send(
-            request.title,
-            "${request.message(match)} - click or press ${HyChatterConfig.popupAcceptKey.display} to accept, ${HyChatterConfig.popupDenyKey.display} to deny",
-            durationMs,
-            Runnable { answer(p, true) }
-        )
-        *///?} else {
         p.notification = Notifications.builder(request.title, request.message(match))
             .progress { (System.currentTimeMillis() - start) / durationMs }
             .type(NotificationType.INFO)
             .action(NotificationAction("Accept [${HyChatterConfig.popupAcceptKey.displayName()}]", true) { answer(p, true) })
             .action(NotificationAction("Deny [${HyChatterConfig.popupDenyKey.displayName()}]", false) { answer(p, false) })
             .send()
-        //?}
         pending.add(p)
 
         if (HyChatterConfig.popupPing) {
@@ -133,9 +119,6 @@ object RequestPopups {
     /** Answers the oldest popup still on screen. */
     fun answer(accepted: Boolean) {
         pending.removeAll {
-            //? if forge
-            //System.currentTimeMillis() > it.expires
-            //? else
             !NotificationsManager.contains(it.notification)
         }
         val p = pending.firstOrNull() ?: return

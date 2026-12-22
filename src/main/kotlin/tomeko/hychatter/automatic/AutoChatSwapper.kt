@@ -7,11 +7,7 @@ import tomeko.hychatter.event.ClientReceiveMessageEvents
 /*import net.fabricmc.fabric.api.client.message.v1.ClientReceiveMessageEvents
 import net.minecraft.network.chat.Component
 *///?}
-//? if forge {
-/*import cc.polyfrost.oneconfig.utils.Notifications
-*///?} else {
 import org.polyfrost.oneconfig.api.notifications.v1.Notifications
-//?}
 import net.minecraft.client.Minecraft
 import tomeko.hychatter.config.HyChatterConfig
 import tomeko.hychatter.config.LanguageData
@@ -94,9 +90,6 @@ object AutoChatSwapper {
                 currentTabs.addAll(previousTabs)
                 refresh()
             }
-            //? if forge
-            //Notifications.INSTANCE.send(Constants.MOD_NAME, message, revert)
-            //? else
             Notifications.builder(Constants.MOD_NAME, message).onClick(revert).send()
         } catch (_: Exception) {
         }

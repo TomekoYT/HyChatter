@@ -1,8 +1,5 @@
 package tomeko.hychatter.automatic
 
-//? if forge {
-/*import net.minecraft.client.Minecraft
-*///?} else
 import net.fabricmc.loader.api.FabricLoader
 import com.google.gson.JsonParser
 import tomeko.hychatter.utils.Debug
@@ -25,9 +22,6 @@ object NameHistory {
 
     private val file: File by lazy {
         val configDir: File =
-            //? if forge
-            //File(Minecraft.getMinecraft().mcDataDir, "config")
-            //? else
             FabricLoader.getInstance().configDir.toFile()
         File(configDir, "hychatter/name_history.txt")
     }

@@ -1,7 +1,5 @@
 package tomeko.hychatter.hiders
 
-//? if forge
-//import cc.polyfrost.oneconfig.utils.Notifications
 //? if 1.8.9 {
 import net.minecraft.util.IChatComponent as Component
 //?} else {
@@ -47,9 +45,6 @@ object SilentRemoval {
             //? else
             //Minecraft.getInstance().player?.connection?.sendCommand("f remove $player") ?: return
 
-            //? if forge
-            //Notifications.INSTANCE.send(
-            //? else
             Notifications.success(
                 Constants.MOD_NAME, "Silently removed $player from your friends list."
             )

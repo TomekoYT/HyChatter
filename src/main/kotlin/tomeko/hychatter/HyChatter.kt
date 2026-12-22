@@ -1,10 +1,6 @@
 package tomeko.hychatter
 
-//? if forge {
-/*import cc.polyfrost.oneconfig.events.EventManager
-import net.minecraftforge.fml.common.Mod
-import net.minecraftforge.fml.common.event.FMLInitializationEvent
-*///?} elif ornithe {
+//? if ornithe {
 import net.ornithemc.osl.entrypoints.api.ModInitializer
 //?} else {
 /*import net.fabricmc.api.ClientModInitializer
@@ -19,35 +15,20 @@ import tomeko.hychatter.restylers.*
 import tomeko.hychatter.utils.*
 import tomeko.hychatter.waypoints.*
 
-//? if forge {
-/*@Mod(
-    modid = Constants.MOD_ID,
-    name = Constants.MOD_NAME,
-    version = Constants.MOD_VERSION,
-    modLanguageAdapter = "cc.polyfrost.oneconfig.utils.KotlinLanguageAdapter",
-    dependencies = "required-after:hypixel_mod_api;required-after:mixinbooter"
-)
-*///?}
 class HyChatter
 //? if ornithe
 : ModInitializer
 //? elif fabric
     //: ClientModInitializer
 {
-    //? if forge
-    //@Mod.EventHandler
-    //? else
     override
     fun
     //? if ornithe
     init(
     //? else
             //onInitializeClient(
-        //? if forge
-        //event: FMLInitializationEvent
     ) {
-        //? if forge
-        //EventManager.INSTANCE.register(this)
+        Debug.forceLog("Initializing...")
 
         AntiGG.register()
         AntiGL.register()
@@ -125,6 +106,6 @@ class HyChatter
         DangerousTauntWaypoint.register()
         WaypointRenderer.register()
 
-        Debug.forceLog("${Constants.MOD_VERSION} Initialized!")
+        Debug.forceLog("Initialized!")
     }
 }

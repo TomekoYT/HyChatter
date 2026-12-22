@@ -1,7 +1,5 @@
 package tomeko.hychatter.automatic
 
-//? if forge
-//import cc.polyfrost.oneconfig.utils.Notifications
 //? if 1.8.9 {
 import net.minecraft.client.Minecraft
 import net.minecraft.util.IChatComponent as Component
@@ -43,9 +41,6 @@ object AutoFriend {
         Minecraft.getMinecraft().thePlayer?.sendChatMessage("/friend $player") ?: return
         //? else
         //Minecraft.getInstance().player?.connection?.sendCommand("friend $player") ?: return
-        //? if forge
-        //Notifications.INSTANCE.send(
-        //? else
         Notifications.info(
             Constants.MOD_NAME, "Automatically added $player to your friends list."
         )

@@ -51,8 +51,6 @@ object ShoutBlocker {
             Minecraft.getMinecraft().thePlayer.addChatMessage(createCooldownMessage(secondsLeft))
             //? elif >= 26.2
             //Minecraft.getInstance().gui.hud.chat.addClientSystemMessage(createCooldownMessage(secondsLeft))
-            //? else
-            //Minecraft.getInstance().gui.chat.addClientSystemMessage(createCooldownMessage(secondsLeft))
             return false
         }
 
