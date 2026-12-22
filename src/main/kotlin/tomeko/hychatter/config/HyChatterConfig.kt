@@ -4,6 +4,7 @@ import org.polyfrost.compose.render.PolyColor
 import org.polyfrost.oneconfig.api.config.v1.Config
 import org.polyfrost.oneconfig.api.config.v1.annotations.*
 import org.polyfrost.oneconfig.api.ui.v1.keybind.KeybindHelper
+import tomeko.hychatter.commands.SendCoordsCommand
 //? if fabric
 //import tomeko.hychatter.automatic.HypixelCommands
 import tomeko.hychatter.notifiers.RequestPopups
@@ -36,7 +37,7 @@ object HyChatterConfig : Config(
 
     fun register() {
         preload()
-        for ((condition, dependencies) in DEPENDENCIES) {
+        for ([condition, dependencies] in DEPENDENCIES) {
             for (dependency in dependencies) {
                 addDependency(dependency, condition)
             }
@@ -45,10 +46,8 @@ object HyChatterConfig : Config(
         //for (option in listOf("enabled", "autocompletePlayerNames")) addCallback(option) { HypixelCommands.refresh() }
     }
 
-    //? if !forge {
     @MasterToggle
     var enabled: Boolean = true
-    //?}
 
     private const val CATEGORY_AUTOMATIC = "Automatic"
 
@@ -547,6 +546,9 @@ object HyChatterConfig : Config(
     )
     var sendcoordsMode = 2
 
+    @Keybind(title = "Accept Request", category = CATEGORY_WAYPOINTS, subcategory = SUBCATEGORY_SENDCOORDS_COMMAND)
+    var sendcoordsKey = KeybindHelper.builder().key(0).action(Runnable { SendCoordsCommand.sendCoords("") }).register()
+
 
     private const val SUBCATEGORY_COORDS_WAYPOINTS = "Coords Waypoints"
 
@@ -558,7 +560,6 @@ object HyChatterConfig : Config(
         subcategory = SUBCATEGORY_COORDS_WAYPOINTS
     )
     var coordsWaypointsEnabled = true
-        //? if !forge
         get() = enabled && field
 
     @Color(

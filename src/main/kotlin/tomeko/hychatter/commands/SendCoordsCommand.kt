@@ -63,7 +63,7 @@ object SendCoordsCommand
     override fun getRequiredPermissionLevel(): Int = 0
     //?}
 
-    private fun sendCoords(args: String) {
+    fun sendCoords(args: String) {
         val first = args.substringBefore(" ")
         val text =
             if (isMode(first)) args.substringAfter(" ", "")
