@@ -35,7 +35,8 @@ object GameStatusRestyler {
             message.unformattedText
             //? else
             //message.string
-        val joinMatch = LanguageData.GAME_JOIN.find(plainMessage)
+        val isPlayerChat = plainMessage.contains(": ")
+        val joinMatch = if (isPlayerChat) null else LanguageData.GAME_JOIN.find(plainMessage)
         joinMatch?.let { match ->
             val amount = match.groups["amount"]?.value?.removeSurrounding("(", ")") ?: return@let
             val amounts = amount.split('/')
@@ -54,7 +55,7 @@ object GameStatusRestyler {
 
         return when {
             joinMatch != null -> handleJoinMessage(message, playerName)
-            plainMessage.contains(LanguageData.GAME_LEAVE) -> handleLeaveMessage(message, playerName)
+            !isPlayerChat && plainMessage.contains(LanguageData.GAME_LEAVE) -> handleLeaveMessage(message, playerName)
             HyChatterConfig.gameStatusRestyle -> handleGameStatusMessage(message, cleaned, plainMessage)
             else -> message
         }

@@ -28,6 +28,6 @@ object SoulWellAnnouncerRemover {
             /*component.string
             *///?}
 
-        return !message.matches(LanguageData.SOUL_WELL_FIND)
+        return message.contains(": ") || !message.matches(LanguageData.SOUL_WELL_FIND)
     }
 }

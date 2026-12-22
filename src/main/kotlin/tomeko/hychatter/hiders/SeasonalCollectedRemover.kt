@@ -28,6 +28,6 @@ object SeasonalCollectedRemover {
             /*component.string
             *///?}
 
-        return !message.matches(LanguageData.SIMULATOR_MESSAGES)
+        return message.contains(": ") || !message.matches(LanguageData.SIMULATOR_MESSAGES)
     }
 }

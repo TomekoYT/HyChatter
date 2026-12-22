@@ -30,7 +30,7 @@ object HideGuildMOTD {
         /*component.string.removeFormatting()
         *///?}
 
-        if (message.contains("Guild: Message Of The Day")) {
+        if (message.contains("Guild: Message Of The Day") && !message.substringBefore("Guild: Message Of The Day").contains(": ")) {
             guildMOTD = true
         }
 

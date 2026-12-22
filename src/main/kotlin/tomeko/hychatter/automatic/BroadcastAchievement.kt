@@ -32,6 +32,7 @@ object BroadcastAchievement {
             /*message.string
             *///?}
         LanguageData.ACHIEVEMENT_UNLOCKED.find(text)?.let { match ->
+            if (text.substring(0, match.range.first).contains(": ")) return@let
             val achievement = match.groups["achievement"]?.value ?: return@let
             achievements.add(achievement)
             //? if 1.8.9

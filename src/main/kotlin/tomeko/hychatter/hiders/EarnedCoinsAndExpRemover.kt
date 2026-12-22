@@ -28,6 +28,7 @@ object EarnedCoinsAndExpRemover {
             /*component.string
             *///?}
 
+        if (!message.startsWith("+") && message.contains(": ")) return true
         return !message.matches(LanguageData.EARNED_COINS_AND_EXP)
     }
 }
