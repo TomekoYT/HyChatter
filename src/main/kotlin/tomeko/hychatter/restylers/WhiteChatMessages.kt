@@ -82,9 +82,8 @@ object WhiteChatMessages {
             val n = message.siblings.size
             if (n < 1) return message
 
-            val newMessage =
-                ChatComponentText(if (unformattedMessage.startsWith("From ")) "From " else if (unformattedMessage.startsWith("To ")) "To " else if (unformattedMessage.startsWith("Voicemail ")) "Voicemail " else "PM > ")
-            newMessage.chatStyle.color = EnumChatFormatting.LIGHT_PURPLE
+            val newMessage = ChatComponentText(message.unformattedTextForChat)
+            newMessage.chatStyle = message.chatStyle.createShallowCopy()
 
             var colonPassed = false
             for (i in 0 until n - 1) {
