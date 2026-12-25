@@ -1,17 +1,23 @@
 package tomeko.hychatter.restylers
 
 //? if 1.8.9 {
+import net.minecraft.client.gui.FontRenderer
 import net.minecraft.util.EnumChatFormatting
 import net.minecraft.util.IChatComponent
 //?} else {
 /*import net.minecraft.locale.Language
 import net.minecraft.network.chat.Component
+import net.minecraft.network.chat.Style
 import net.minecraft.util.FormattedCharSequence
 *///?}
 import net.minecraft.client.Minecraft
+import kotlin.math.ceil
+import kotlin.math.roundToInt
 import tomeko.hychatter.config.HyChatterConfig
 
 object LineSeparators {
+    private const val SEPARATOR_CHARS = "▬≡-"
+
     //? if 1.8.9 {
     @JvmStatic
     fun process(lines: List<IChatComponent>): List<IChatComponent> {
@@ -26,21 +32,52 @@ object LineSeparators {
     fun clean(formattedText: String): String {
         if (!HyChatterConfig.enabled || !HyChatterConfig.cleanLineSeparator) return formattedText
         val mc = Minecraft.getMinecraft()
-        val chatWidth = mc.ingameGUI.chatGUI.chatWidth
-        if (chatWidth != cachedChatWidth) {
+        val chat = mc.ingameGUI.chatGUI
+        val maxWidth = ceil(chat.chatWidth / chat.chatScale).toInt() + 3
+        if (maxWidth != cachedChatWidth) {
             cache.clear()
-            cachedChatWidth = chatWidth
+            cachedChatWidth = maxWidth
         }
         cache[formattedText]?.let { return it }
         val processed = if (!isSeparator(EnumChatFormatting.getTextWithoutFormattingCodes(formattedText))) formattedText else {
-            mc.fontRendererObj.trimStringToWidth(
-                formattedText.replace("▬", "§m  ").replace("≡", "§m  ").replace("-", "§m  "),
-                chatWidth + 6
-            )
+            smooth(formattedText, mc.fontRendererObj, maxWidth)
         }
         if (cache.size >= 10000) cache.clear()
         cache[formattedText] = processed
         return processed
+    }
+
+    private fun smooth(text: String, font: FontRenderer, maxWidth: Int): String {
+        val out = StringBuilder()
+        var style = ""
+        var i = 0
+        while (i < text.length) {
+            val c = text[i]
+            if (c == '§' && i + 1 < text.length) {
+                val code = text[i + 1].lowercaseChar()
+                style = when (code) {
+                    in "0123456789abcdef" -> "§$code"
+                    'r' -> ""
+                    else -> style + "§$code"
+                }
+                out.append(c).append(text[i + 1])
+                i += 2
+                continue
+            }
+            if (c !in SEPARATOR_CHARS) {
+                out.append(c)
+                i++
+                continue
+            }
+            var end = i
+            while (end < text.length && text[end] in SEPARATOR_CHARS) end++
+            val runWidth = font.getStringWidth(style + text.substring(i, end))
+            val spaceWidth = font.getStringWidth("$style ").coerceAtLeast(1)
+            val spaces = (runWidth.toFloat() / spaceWidth).roundToInt().coerceAtLeast(1)
+            out.append("§m").append(" ".repeat(spaces)).append("§r").append(style)
+            i = end
+        }
+        return font.trimStringToWidth(out.toString(), maxWidth)
     }
     //?} else {
     /*@JvmStatic
@@ -52,16 +89,31 @@ object LineSeparators {
     }
 
     private fun clean(line: FormattedCharSequence, maxWidth: Int): FormattedCharSequence {
+        val font = Minecraft.getInstance().font
         val text = Component.empty()
+        var runStyle: Style? = null
+        var runWidth = 0
+        fun flush() {
+            val style = runStyle ?: return
+            val spaceWidth = font.width(Component.literal(" ").setStyle(style)).coerceAtLeast(1)
+            val spaces = (runWidth.toFloat() / spaceWidth).roundToInt().coerceAtLeast(1)
+            text.append(Component.literal(" ".repeat(spaces)).setStyle(style.withStrikethrough(true)))
+            runStyle = null
+            runWidth = 0
+        }
         line.accept { _, style, codePoint ->
-            if (codePoint == '▬'.code || codePoint == '≡'.code || codePoint == '-'.code) {
-                text.append(Component.literal("  ").setStyle(style.withStrikethrough(true)))
+            if (Character.toString(codePoint) in SEPARATOR_CHARS) {
+                if (runStyle != null && runStyle != style) flush()
+                runStyle = style
+                runWidth += font.width(Component.literal(Character.toString(codePoint)).setStyle(style))
             } else {
+                flush()
                 text.append(Component.literal(Character.toString(codePoint)).setStyle(style))
             }
             true
         }
-        return Language.getInstance().getVisualOrder(Minecraft.getInstance().font.substrByWidth(text, maxWidth + 6))
+        flush()
+        return Language.getInstance().getVisualOrder(font.substrByWidth(text, maxWidth + 6))
     }
 
     private fun plain(line: FormattedCharSequence): String {
