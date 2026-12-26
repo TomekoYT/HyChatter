@@ -21,63 +21,47 @@ object LineSeparators {
     //? if 1.8.9 {
     @JvmStatic
     fun process(lines: List<IChatComponent>): List<IChatComponent> {
+        val mc = Minecraft.getMinecraft()
+        val chat = mc.ingameGUI.chatGUI
+        val width = ceil(chat.chatWidth / chat.chatScale).toInt() + 3
+        val charsWidth = mc.fontRendererObj.getStringWidth("$SEPARATOR_CHARS ")
+        if (width != maxWidth || charsWidth != cachedCharsWidth) {
+            cache.clear()
+            maxWidth = width
+            cachedCharsWidth = charsWidth
+        }
         if (!HyChatterConfig.enabled || !HyChatterConfig.lineBreakerTrim) return lines
         return trim(lines) { EnumChatFormatting.getTextWithoutFormattingCodes(it.unformattedText) }
     }
 
     private val cache = HashMap<String, String>()
-    private var cachedChatWidth = -1
+    private var maxWidth = 0
+    private var cachedCharsWidth = 0
+    private val separatorRun = Regex("[$SEPARATOR_CHARS]+")
 
     @JvmStatic
     fun clean(formattedText: String): String {
         if (!HyChatterConfig.enabled || !HyChatterConfig.cleanLineSeparator) return formattedText
-        val mc = Minecraft.getMinecraft()
-        val chat = mc.ingameGUI.chatGUI
-        val maxWidth = ceil(chat.chatWidth / chat.chatScale).toInt() + 3
-        if (maxWidth != cachedChatWidth) {
-            cache.clear()
-            cachedChatWidth = maxWidth
-        }
         cache[formattedText]?.let { return it }
         val processed = if (!isSeparator(EnumChatFormatting.getTextWithoutFormattingCodes(formattedText))) formattedText else {
-            smooth(formattedText, mc.fontRendererObj, maxWidth)
+            smooth(formattedText, Minecraft.getMinecraft().fontRendererObj)
         }
         if (cache.size >= 10000) cache.clear()
         cache[formattedText] = processed
         return processed
     }
 
-    private fun smooth(text: String, font: FontRenderer, maxWidth: Int): String {
-        val out = StringBuilder()
-        var style = ""
-        var i = 0
-        while (i < text.length) {
-            val c = text[i]
-            if (c == '§' && i + 1 < text.length) {
-                val code = text[i + 1].lowercaseChar()
-                style = when (code) {
-                    in "0123456789abcdef" -> "§$code"
-                    'r' -> ""
-                    else -> style + "§$code"
-                }
-                out.append(c).append(text[i + 1])
-                i += 2
-                continue
-            }
-            if (c !in SEPARATOR_CHARS) {
-                out.append(c)
-                i++
-                continue
-            }
-            var end = i
-            while (end < text.length && text[end] in SEPARATOR_CHARS) end++
-            val runWidth = font.getStringWidth(style + text.substring(i, end))
+    private fun smooth(text: String, font: FontRenderer): String {
+        var missingWidth = 0
+        val smoothed = separatorRun.replace(text) {
+            val style = FontRenderer.getFormatFromString(text.substring(0, it.range.first))
+            missingWidth += font.getStringWidth(style + it.value)
             val spaceWidth = font.getStringWidth("$style ").coerceAtLeast(1)
-            val spaces = (runWidth.toFloat() / spaceWidth).roundToInt().coerceAtLeast(1)
-            out.append("§m").append(" ".repeat(spaces)).append("§r").append(style)
-            i = end
+            val spaces = (missingWidth.toFloat() / spaceWidth).roundToInt().coerceAtLeast(0)
+            missingWidth -= spaces * spaceWidth
+            "§m" + " ".repeat(spaces) + "§r" + style
         }
-        return font.trimStringToWidth(out.toString(), maxWidth)
+        return font.trimStringToWidth(smoothed, maxWidth)
     }
     //?} else {
     /*@JvmStatic
@@ -92,20 +76,23 @@ object LineSeparators {
         val font = Minecraft.getInstance().font
         val text = Component.empty()
         var runStyle: Style? = null
-        var runWidth = 0
+        val run = StringBuilder()
+        var missingWidth = 0f
         fun flush() {
             val style = runStyle ?: return
-            val spaceWidth = font.width(Component.literal(" ").setStyle(style)).coerceAtLeast(1)
-            val spaces = (runWidth.toFloat() / spaceWidth).roundToInt().coerceAtLeast(1)
+            missingWidth += font.splitter.stringWidth(Component.literal(run.toString()).setStyle(style))
+            val spaceWidth = font.splitter.stringWidth(Component.literal(" ").setStyle(style)).coerceAtLeast(1f)
+            val spaces = (missingWidth / spaceWidth).roundToInt().coerceAtLeast(0)
+            missingWidth -= spaces * spaceWidth
             text.append(Component.literal(" ".repeat(spaces)).setStyle(style.withStrikethrough(true)))
             runStyle = null
-            runWidth = 0
+            run.clear()
         }
         line.accept { _, style, codePoint ->
             if (Character.toString(codePoint) in SEPARATOR_CHARS) {
                 if (runStyle != null && runStyle != style) flush()
                 runStyle = style
-                runWidth += font.width(Component.literal(Character.toString(codePoint)).setStyle(style))
+                run.appendCodePoint(codePoint)
             } else {
                 flush()
                 text.append(Component.literal(Character.toString(codePoint)).setStyle(style))
