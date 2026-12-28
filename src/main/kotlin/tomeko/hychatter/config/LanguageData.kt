@@ -52,30 +52,6 @@ object LanguageData {
     val POPUP_SKYBLOCK_TRADE by regex
     val GUILD_JOIN by regex
 
-    val CHAT_ADVERTISEMENTS by regex
-    val CHAT_RANK_BEGGING by regex
-    val CHAT_BEDWARS_ADVERTISEMENT by regex
-
-    val KARMA_MESSAGES by regex
-    val LOBBY_JOIN by regex
-    val TICKET_ANNOUNCER by regex
-    val SOUL_WELL_FIND by regex
-    val GAME_ANNOUNCEMENT by regex
-
-    val RANK_GIFTING by regex
-    val SIMULATOR_MESSAGES by regex
-    val SERVER_CONNECTED by regex
-    val EARNED_COINS_AND_EXP by regex
-    val REPLAY_RECORDED by regex
-
-    val TIP_MESSAGES by regex
-    val ONLINE_STATUS by regex
-    val GAME_TIPS by regex
-    val GAME_STATS by regex
-    val LOBBY_FISHING_ANNOUNCEMENT by regex
-    val HOT_POTATO by regex
-    val DUELS_NO_STATS_CHANGE by regex
-
     val GAME_JOIN by regex
     val GAME_LEAVE by regex
     val GAME_STARTING by regex
@@ -104,13 +80,6 @@ object LanguageData {
     val GG_MESSAGES by regex
     val GL_MESSAGES by regex
 
-    val HYPE_LIMIT by string
-    val BRIDGE_OWN_GOAL by string
-    val CURSE_OF_SPAM by string
-    val DUELS_BLOCK_TRAIL by string
-    //? if fabric
-    //val SKYBLOCK_WELCOME by string
-    val DISCORD_SAFETY_WARNING by string
     val ALREADY_IN_CHANNEL by string
     val PARTY_CONFIRM_WARP by string
 

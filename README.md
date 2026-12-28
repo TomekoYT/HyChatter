@@ -105,37 +105,6 @@ Minecraft mod for Hypixel adding chat related features like autogg, chat coordin
 - Short Channel Names
 - Short Private Message Channel Names
 
-### Hiders
-
-- Remove Guild MOTD
-- Remove Karma Messages
-- Remove Lobby Join Messages
-- Remove Ticket Machine Rewards
-- Remove Soul Well Announcements
-- Remove Game Announcements
-- Remove Hype Limit Reminder
-- Player AdBlocker
-- Remove BedWars Advertisements
-- Remove Friend/Guild Statuses
-- Remove Server Connected Messages
-- Remove Game Tips Messages
-- Remove Auto Activated Quest Messages
-- Remove Stats Messages
-- Remove Curse of Spam Messages
-- Remove Bridge Self Goal Death Messages
-- Remove Duels No Stats Change Messages
-- Remove Block Trail Disabled Messages
-- Remove SkyBlock Welcome Messages
-- Remove Gift Messages
-- Remove Seasonal Simulator Collection Messages
-- Remove Earned Coins and Experience Messages
-- Remove Replay Messages
-- Remove Tip Messages
-- Remove Online Status Messages
-- Remove Main Lobby Fishing Announcements
-- Remove Hot Potato Messages
-- Remove Discord Safety Warning Messages
-
 ### Notifiers
 
 #### Request Popups
