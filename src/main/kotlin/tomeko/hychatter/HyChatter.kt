@@ -6,7 +6,6 @@ import net.ornithemc.osl.entrypoints.api.ModInitializer
 /*import net.fabricmc.api.ClientModInitializer
 *///?}
 import tomeko.hychatter.automatic.*
-import tomeko.hychatter.hiders.*
 import tomeko.hychatter.commands.*
 import tomeko.hychatter.config.*
 import tomeko.hychatter.cooldown.*
@@ -17,16 +16,16 @@ import tomeko.hychatter.waypoints.*
 
 class HyChatter
 //? if ornithe
-: ModInitializer
+    : ModInitializer
 //? elif fabric
-    //: ClientModInitializer
+//: ClientModInitializer
 {
     override
     fun
     //? if ornithe
-    init(
-    //? else
-            //onInitializeClient(
+            init(
+        //? else
+        //onInitializeClient(
     ) {
         Debug.forceLog("Initializing...")
 
@@ -43,7 +42,6 @@ class HyChatter
         BroadcastAchievement.register()
         BroadcastLevelUp.register()
         GuildWelcomer.register()
-        SilentRemoval.register()
         ThankWatchdog.register()
 
         HyChatterCommand.register()
@@ -56,36 +54,6 @@ class HyChatter
 
         NonCooldownBlocker.register()
         ShoutBlocker.register()
-
-        AdBlocker.register()
-        BedwarsAdvertisementsRemover.register()
-        BridgeOwnGoalDeathRemover.register()
-        ConnectionStatusRemover.register()
-        CurseOfSpamRemover.register()
-        DiscordSafetyWarningRemover.register()
-        DuelsBlockTrail.register()
-        DuelsNoStatsChange.register()
-        EarnedCoinsAndExpRemover.register()
-        GameAnnouncementsRemover.register()
-        GameTipsRemover.register()
-        GiftBlocker.register()
-        HideGuildMOTD.register()
-        HotPotatoRemover.register()
-        HypeLimitReminderRemover.register()
-        KarmaRemover.register()
-        LobbyFishingAnnouncementRemover.register()
-        LobbyJoinRemover.register()
-        OnlineStatusRemover.register()
-        QuestBlocker.register()
-        ReplayRecordedRemover.register()
-        SeasonalCollectedRemover.register()
-        ServerConnectedMessage.register()
-        //? if fabric
-        //SkyblockWelcomeRemover.register()
-        SoulWellAnnouncerRemover.register()
-        StatsMessageRemover.register()
-        TicketMachineRemover.register()
-        TipMessageRemover.register()
 
         IncPing.register()
         LimboPmDing.register()
