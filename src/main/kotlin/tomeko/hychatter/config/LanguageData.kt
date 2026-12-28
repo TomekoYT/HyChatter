@@ -108,7 +108,8 @@ object LanguageData {
     val BRIDGE_OWN_GOAL by string
     val CURSE_OF_SPAM by string
     val DUELS_BLOCK_TRAIL by string
-    val SKYBLOCK_WELCOME by string
+    //? if fabric
+    //val SKYBLOCK_WELCOME by string
     val DISCORD_SAFETY_WARNING by string
     val ALREADY_IN_CHANNEL by string
     val PARTY_CONFIRM_WARP by string
