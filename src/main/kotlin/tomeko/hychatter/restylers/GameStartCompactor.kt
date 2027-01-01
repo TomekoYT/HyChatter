@@ -2,7 +2,6 @@ package tomeko.hychatter.restylers
 
 //? if 1.8.9 {
 import net.minecraft.client.Minecraft
-import net.minecraft.client.gui.ChatLine
 import net.minecraft.util.IChatComponent as Component
 //?} else {
 /*import net.minecraft.client.Minecraft
@@ -16,7 +15,7 @@ import tomeko.hychatter.event.ClientReceiveMessageEvents
 import tomeko.hychatter.config.HyChatterConfig
 import tomeko.hychatter.config.LanguageData
 import tomeko.hychatter.mixins.ChatComponentAccessor
-import tomeko.hychatter.utils.HypixelPackets
+import tomeko.hychatter.location.HypixelPackets
 
 object GameStartCompactor {
     var lastMessage: Component? = null

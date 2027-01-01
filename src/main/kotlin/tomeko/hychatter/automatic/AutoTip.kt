@@ -6,7 +6,7 @@ import net.minecraft.client.Minecraft
 import tomeko.hychatter.config.HyChatterConfig
 //? if 1.8.9
 import tomeko.hychatter.event.ClientTickEvents
-import tomeko.hychatter.utils.HypixelPackets
+import tomeko.hychatter.location.HypixelPackets
 
 object AutoTip {
     private val tickInterval

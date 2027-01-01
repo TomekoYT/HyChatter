@@ -13,7 +13,7 @@ import net.minecraft.network.chat.Component
 *///?}
 import tomeko.hychatter.config.HyChatterConfig
 import tomeko.hychatter.config.LanguageData
-import tomeko.hychatter.utils.HypixelPackets
+import tomeko.hychatter.location.HypixelPackets
 import kotlin.random.Random
 
 object AutoGG {

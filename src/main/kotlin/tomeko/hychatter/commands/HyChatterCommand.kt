@@ -17,9 +17,7 @@ import tomeko.hychatter.config.HyChatterConfig
 import tomeko.hychatter.utils.Constants
 
 object HyChatterCommand {
-    //? if !forge {
     private var shouldOpenConfig: Boolean = false
-    //?}
 
     fun register() {
         ClientCommandRegistrationCallback.EVENT.register { dispatcher, _ ->

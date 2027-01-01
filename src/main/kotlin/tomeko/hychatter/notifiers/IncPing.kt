@@ -10,7 +10,7 @@ import net.minecraft.network.chat.Component
 *///?}
 import net.minecraft.client.Minecraft
 import tomeko.hychatter.config.HyChatterConfig
-import tomeko.hychatter.utils.HypixelPackets
+import tomeko.hychatter.location.HypixelPackets
 
 object IncPing {
     private val incPattern = Regex("""\binc\b""", RegexOption.IGNORE_CASE)

@@ -1,7 +1,6 @@
 package tomeko.hychatter.cooldown
 
 //? if 1.8.9 {
-import net.hypixel.data.type.GameType
 import net.minecraft.client.Minecraft
 import net.minecraft.event.HoverEvent
 import net.minecraft.util.ChatComponentText
@@ -26,7 +25,7 @@ import net.fabricmc.fabric.api.client.message.v1.ClientSendMessageEvents
 import tomeko.hychatter.config.HyChatterConfig
 import tomeko.hychatter.config.LanguageData
 import tomeko.hychatter.utils.Constants
-import tomeko.hychatter.utils.HypixelPackets
+import tomeko.hychatter.location.HypixelPackets
 import java.text.DecimalFormat
 
 object ShoutBlocker {

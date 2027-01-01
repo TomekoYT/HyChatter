@@ -9,6 +9,7 @@ import tomeko.hychatter.automatic.*
 import tomeko.hychatter.commands.*
 import tomeko.hychatter.config.*
 import tomeko.hychatter.cooldown.*
+import tomeko.hychatter.location.HypixelPackets
 import tomeko.hychatter.notifiers.*
 import tomeko.hychatter.restylers.*
 import tomeko.hychatter.utils.*

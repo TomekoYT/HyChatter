@@ -14,7 +14,7 @@ import tomeko.hychatter.event.ClientReceiveMessageEvents
 *///?}
 import tomeko.hychatter.config.HyChatterConfig
 import tomeko.hychatter.config.LanguageData
-import tomeko.hychatter.utils.HypixelPackets
+import tomeko.hychatter.location.HypixelPackets
 
 object ShortChannelNames {
     fun register() {

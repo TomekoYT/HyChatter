@@ -1,19 +1,17 @@
-package tomeko.hychatter.utils
+package tomeko.hychatter.location
 
+//? if fabric
+//import net.fabricmc.fabric.api.client.networking.v1.ClientPlayConnectionEvents
 import net.hypixel.modapi.HypixelModAPI
 import net.hypixel.modapi.packet.impl.clientbound.ClientboundHelloPacket
 import net.hypixel.modapi.packet.impl.clientbound.event.ClientboundLocationPacket
-//? if !forge
 import tomeko.hychatter.config.HyChatterConfig
-//? if 1.8.9 {
+//? if 1.8.9
 import tomeko.hychatter.event.ClientPlayConnectionEvents
-//?} else {
-/*import net.fabricmc.fabric.api.client.networking.v1.ClientPlayConnectionEvents
-*///?}
+import tomeko.hychatter.utils.Debug
 
 object HypixelPackets {
     var onHypixel = false
-        //? if !forge
         get() = HyChatterConfig.enabled && field
         private set
 
@@ -21,47 +19,37 @@ object HypixelPackets {
         private set
 
     var inLobby = false
-        //? if !forge
         get() = HyChatterConfig.enabled && field
         private set
     var inLimbo = false
         private set
 
     var inSkyblock = false
-        //? if !forge
         get() = HyChatterConfig.enabled && field
         private set
     var inBedwars = false
-        //? if !forge
         get() = HyChatterConfig.enabled && field
         private set
     var inSkywars = false
-        //? if !forge
         get() = HyChatterConfig.enabled && field
         private set
     var inDuels = false
-        //? if !forge
         get() = HyChatterConfig.enabled && field
         private set
     var inMurderMystery = false
-        //? if !forge
         get() = HyChatterConfig.enabled && field
         private set
     var inArcade = false
-        //? if !forge
         get() = HyChatterConfig.enabled && field
         private set
     var inUHC = false
-        //? if !forge
         get() = HyChatterConfig.enabled && field
         private set
 
     var inTheBridge = false
-        //? if !forge
         get() = HyChatterConfig.enabled && field
         private set
     var inFarmHunt = false
-        //? if !forge
         get() = HyChatterConfig.enabled && field
         private set
 

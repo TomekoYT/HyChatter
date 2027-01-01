@@ -9,7 +9,7 @@ import tomeko.hychatter.event.ClientSendMessageEvents
 import net.hypixel.modapi.HypixelModAPI
 import net.hypixel.modapi.packet.impl.clientbound.ClientboundHelloPacket
 import tomeko.hychatter.config.HyChatterConfig
-import tomeko.hychatter.utils.HypixelPackets
+import tomeko.hychatter.location.HypixelPackets
 import java.util.UUID
 
 object NameAutocomplete {

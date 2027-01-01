@@ -10,13 +10,6 @@ import net.minecraft.util.ChatStyle
 import net.minecraft.util.IChatComponent as Component
 import tomeko.hychatter.event.ClientSendMessageEvents
 
-import com.google.gson.JsonObject
-import com.mojang.authlib.GameProfile
-import com.mojang.authlib.exceptions.AuthenticationException
-import java.net.HttpURLConnection
-import java.net.URL
-import java.nio.charset.StandardCharsets
-import java.util.UUID
 //?} else {
 /*import net.fabricmc.fabric.api.client.message.v1.ClientSendMessageEvents
 import net.hypixel.data.rank.PackageRank
@@ -26,11 +19,10 @@ import net.minecraft.network.chat.Component
 import net.minecraft.network.chat.HoverEvent
 import net.minecraft.network.chat.Style
 *///?}
-//? if !forge
 import org.polyfrost.oneconfig.api.hypixel.v1.HypixelUtils
 import tomeko.hychatter.config.HyChatterConfig
 import tomeko.hychatter.utils.Constants
-import tomeko.hychatter.utils.HypixelPackets
+import tomeko.hychatter.location.HypixelPackets
 import java.text.DecimalFormat
 
 object NonCooldownBlocker {

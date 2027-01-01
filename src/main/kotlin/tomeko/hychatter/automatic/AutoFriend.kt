@@ -9,12 +9,11 @@ import tomeko.hychatter.event.ClientReceiveMessageEvents
 import net.fabricmc.fabric.api.client.message.v1.ClientReceiveMessageEvents
 import net.minecraft.client.Minecraft
 *///?}
-//? if !forge
 import org.polyfrost.oneconfig.api.notifications.v1.Notifications
 import tomeko.hychatter.config.HyChatterConfig
 import tomeko.hychatter.config.LanguageData
 import tomeko.hychatter.utils.Constants
-import tomeko.hychatter.utils.HypixelPackets
+import tomeko.hychatter.location.HypixelPackets
 import kotlin.text.get
 
 object AutoFriend {

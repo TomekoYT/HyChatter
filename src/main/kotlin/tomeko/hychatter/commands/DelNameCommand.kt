@@ -28,7 +28,6 @@ object DelNameCommand
         ClientCommandRegistrationCallback.EVENT.register { dispatcher, _ -> dispatcher.register(command()) }
     }
 
-    //? if !forge {
     private fun command() = literal("delname")
         .executes {
             //? if 1.8.9
@@ -52,7 +51,6 @@ object DelNameCommand
                     1
                 }
         )
-    //?}
 
 
     private fun complete(alreadyTyped: List<String>, current: String): List<String> {

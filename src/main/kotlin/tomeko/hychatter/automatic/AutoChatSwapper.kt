@@ -12,7 +12,7 @@ import net.minecraft.client.Minecraft
 import tomeko.hychatter.config.HyChatterConfig
 import tomeko.hychatter.config.LanguageData
 import tomeko.hychatter.utils.Constants
-import tomeko.hychatter.utils.HypixelPackets
+import tomeko.hychatter.location.HypixelPackets
 import tomeko.hychatter.utils.removeFormatting
 
 object AutoChatSwapper {

@@ -19,7 +19,7 @@ import net.minecraft.sounds.SoundEvents
 import net.minecraft.client.Minecraft
 import tomeko.hychatter.config.HyChatterConfig
 import tomeko.hychatter.config.LanguageData
-import tomeko.hychatter.utils.HypixelPackets
+import tomeko.hychatter.location.HypixelPackets
 import tomeko.hychatter.utils.removeFormatting
 import kotlin.text.get
 
@@ -124,7 +124,6 @@ object RequestPopups {
         }
         val p = pending.firstOrNull() ?: return
         answer(p, accepted)
-        //? if !forge
         NotificationsManager.remove(p.notification)
     }
 

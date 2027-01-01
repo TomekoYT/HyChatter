@@ -12,7 +12,7 @@ import tomeko.hychatter.event.ClientReceiveMessageEvents
 *///?}
 import net.minecraft.client.Minecraft
 import tomeko.hychatter.config.HyChatterConfig
-import tomeko.hychatter.utils.HypixelPackets
+import tomeko.hychatter.location.HypixelPackets
 
 object AutoGL {
     fun register() {

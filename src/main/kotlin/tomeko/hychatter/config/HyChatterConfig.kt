@@ -61,20 +61,6 @@ object HyChatterConfig : Config(
     var autoGG = true
 
     @Switch(
-        title = "AutoGG Second Message",
-        description = "Send a secondary message that will be sent after the first GG message.",
-        category = CATEGORY_AUTOMATIC, subcategory = SUBCATEGORY_AUTOGG
-    )
-    var autoGGSendSecondMessage = false
-
-    @Switch(
-        title = "Random AutoGG Casing",
-        description = "Randomize letter casing for autogg messages.",
-        category = CATEGORY_AUTOMATIC, subcategory = SUBCATEGORY_AUTOGG
-    )
-    var autoGGRandomCase = false
-
-    @Switch(
         title = "Casual AutoGG",
         description = "Send a \"gg\" message at the end of minigames/events that don't give out Karma, such as SkyBlock and The Pit events.",
         category = CATEGORY_AUTOMATIC, subcategory = SUBCATEGORY_AUTOGG
@@ -97,6 +83,13 @@ object HyChatterConfig : Config(
     )
     var autoGGFirstMsgDelay = 1f
 
+    @Switch(
+        title = "Send AutoGG Second Message",
+        description = "Send a secondary message that will be sent after the first GG message.",
+        category = CATEGORY_AUTOMATIC, subcategory = SUBCATEGORY_AUTOGG
+    )
+    var autoGGSendSecondMessage = false
+
     @Text(
         title = "AutoGG Second Message",
         description = "Choose the secondary message that will be sent.",
@@ -112,6 +105,13 @@ object HyChatterConfig : Config(
         category = CATEGORY_AUTOMATIC, subcategory = SUBCATEGORY_AUTOGG
     )
     var autoGGSecondMsgDelay = 1f
+
+    @Switch(
+        title = "Random AutoGG Casing",
+        description = "Randomize letter casing for autogg messages.",
+        category = CATEGORY_AUTOMATIC, subcategory = SUBCATEGORY_AUTOGG
+    )
+    var autoGGRandomCase = false
 
 
     private const val SUBCATEGORY_AUTOGL = "AutoGL"

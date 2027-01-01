@@ -13,7 +13,7 @@ import tomeko.hychatter.event.ClientReceiveMessageEvents
 import net.minecraft.client.Minecraft
 import tomeko.hychatter.config.HyChatterConfig
 import tomeko.hychatter.config.LanguageData
-import tomeko.hychatter.utils.HypixelPackets
+import tomeko.hychatter.location.HypixelPackets
 import kotlin.text.get
 
 object BroadcastAchievement {

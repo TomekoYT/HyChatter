@@ -14,7 +14,7 @@ import java.util.Optional
 *///?}
 import net.minecraft.client.Minecraft
 import tomeko.hychatter.config.HyChatterConfig
-import tomeko.hychatter.utils.HypixelPackets
+import tomeko.hychatter.location.HypixelPackets
 
 object LimboPmDing {
     fun register() {

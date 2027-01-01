@@ -2,7 +2,6 @@ package tomeko.hychatter.restylers
 
 //? if 1.8.9 {
 import net.minecraft.util.ChatComponentText
-import net.minecraft.util.ChatStyle
 import net.minecraft.util.EnumChatFormatting
 import net.minecraft.util.IChatComponent as Component
 //?} else {
@@ -16,7 +15,7 @@ import tomeko.hychatter.event.ClientReceiveMessageEvents
 *///?}
 import tomeko.hychatter.config.HyChatterConfig
 import tomeko.hychatter.config.LanguageData
-import tomeko.hychatter.utils.HypixelPackets
+import tomeko.hychatter.location.HypixelPackets
 import kotlin.text.get
 
 object ColoredPlayerConnectionStatus {
