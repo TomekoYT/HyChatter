@@ -36,6 +36,7 @@ class HyChatter
         AutoChatSwapper.register()
         AutoPartyWarn.register()
         AutoPartyWarpConfirm.register()
+        AutoTip.register()
         AutoWB.register()
         BroadcastAchievement.register()
         BroadcastLevelUp.register()

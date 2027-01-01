@@ -51,45 +51,45 @@ object HyChatterConfig : Config(
 
     private const val CATEGORY_AUTOMATIC = "Automatic"
 
-    private const val SUBCATEGORY_AUTOGG = "Auto GG"
+    private const val SUBCATEGORY_AUTOGG = "AutoGG"
 
     @Switch(
-        title = "Auto GG",
+        title = "AutoGG",
         description = "Send a \"gg\" message at the end of a game.",
         category = CATEGORY_AUTOMATIC, subcategory = SUBCATEGORY_AUTOGG
     )
     var autoGG = true
 
     @Switch(
-        title = "Auto GG Second Message",
+        title = "AutoGG Second Message",
         description = "Send a secondary message that will be sent after the first GG message.",
         category = CATEGORY_AUTOMATIC, subcategory = SUBCATEGORY_AUTOGG
     )
     var autoGGSendSecondMessage = false
 
     @Switch(
-        title = "Random Auto GG Casing",
-        description = "Randomize letter casing for auto GG messages.",
+        title = "Random AutoGG Casing",
+        description = "Randomize letter casing for autogg messages.",
         category = CATEGORY_AUTOMATIC, subcategory = SUBCATEGORY_AUTOGG
     )
     var autoGGRandomCase = false
 
     @Switch(
-        title = "Casual Auto GG",
+        title = "Casual AutoGG",
         description = "Send a \"gg\" message at the end of minigames/events that don't give out Karma, such as SkyBlock and The Pit events.",
         category = CATEGORY_AUTOMATIC, subcategory = SUBCATEGORY_AUTOGG
     )
     var casualAutoGG = false
 
     @Text(
-        title = "Auto GG First Message",
+        title = "AutoGG First Message",
         description = "Choose what message is said on game completion.",
         category = CATEGORY_AUTOMATIC, subcategory = SUBCATEGORY_AUTOGG
     )
     var autoGGMessage = "gg"
 
     @Slider(
-        title = "Auto GG First Message Delay (seconds)",
+        title = "AutoGG First Message Delay (seconds)",
         description = "How long to wait after the game ends before saying the first message.",
         min = 0f, max = 5f,
         step = 1f,
@@ -98,14 +98,14 @@ object HyChatterConfig : Config(
     var autoGGFirstMsgDelay = 1f
 
     @Text(
-        title = "Auto GG Second Message",
+        title = "AutoGG Second Message",
         description = "Choose the secondary message that will be sent.",
         category = CATEGORY_AUTOMATIC, subcategory = SUBCATEGORY_AUTOGG
     )
     var autoGGSecondMessage = "Have a good day!"
 
     @Slider(
-        title = "Auto GG Second Message Delay (seconds)",
+        title = "AutoGG Second Message Delay (seconds)",
         description = "How long to wait after the game ends before saying the second message.",
         min = 0f, max = 5f,
         step = 1f,
@@ -114,24 +114,44 @@ object HyChatterConfig : Config(
     var autoGGSecondMsgDelay = 1f
 
 
-    private const val SUBCATEGORY_AUTOGL = "Auto GL"
+    private const val SUBCATEGORY_AUTOGL = "AutoGL"
 
     @Switch(
-        title = "Auto GL",
+        title = "AutoGL",
         description = "Send a message 5 seconds before a Hypixel game starts.",
         category = CATEGORY_AUTOMATIC, subcategory = SUBCATEGORY_AUTOGL
     )
     var autoGL = false
 
     @Text(
-        title = "Auto GL Message",
+        title = "AutoGL Message",
         description = "Choose what message is said.",
         category = CATEGORY_AUTOMATIC, subcategory = SUBCATEGORY_AUTOGL
     )
     var autoGLMessage = "glhf"
 
 
-    private const val SUBCATEGORY_AUTOWB = "Auto WB"
+    private const val SUBCATEGORY_AUTOTIP = "AutoTip"
+
+    @Switch(
+        title = "AutoTip",
+        description = "Automatically tip all players on Hypixel",
+        category = CATEGORY_AUTOMATIC, subcategory = SUBCATEGORY_AUTOTIP
+    )
+    var autoTip = true
+
+    @Slider(
+        title = "AutoTip Interval",
+        description = "Set the interval (in minutes) of sending \"/tip all\" command on Hypixel",
+        min = 5f,
+        max = 30f,
+        step = 1f,
+        category = CATEGORY_AUTOMATIC, subcategory = SUBCATEGORY_AUTOTIP
+    )
+    var autoTipInterval = 15
+
+
+    private const val SUBCATEGORY_AUTOWB = "AutoWB"
 
     @Switch(
         title = "Auto Welcome Back",
