@@ -12,30 +12,34 @@
 
 # HyChatter
 
-Minecraft mod for Hypixel adding chat related features like autogg, chat coordinates waypoints and more!
+Minecraft mod for Hypixel adding chat related features like autogg, autotip, chat coordinates and farm hunt dangerous taunt waypoints and more!
 
 ## Features
 
 ### Automatic
 
-#### Auto GG
+#### AutoGG
 
-- Auto GG
-- Auto GG Second Message
-- Casual Auto GG
-- Auto GG First Message
-- Auto GG First Message Delay
-- Auto GG Second Message
-- Auto GG Second Message Delay
-- Anti GG
+- Send a "gg" message at the end of a game
+- Casual AutoGG
+- AutoGG First Message
+- AutoGG First Message Delay
+- Send AutoGG Second Message
+- Choose the secondary message that will be sent
+- AutoGG Second Message Delay
+- Random AutoGG Casing
 
-#### Auto GL
+#### AutoGL
 
-- Auto GL
-- Auto GL Message
-- Anti GL
+- Send a message 5 seconds before a Hypixel game starts
+- Choose what message is said
 
-#### Auto WB
+#### AutoTip
+
+- Automatically tip all players on Hypixel
+- Set the interval (in minutes) of sending `/tip all` command on Hypixel
+
+#### AutoWB
 
 - AutoWB
 - Guild AutoWB
@@ -59,7 +63,7 @@ Minecraft mod for Hypixel adding chat related features like autogg, chat coordin
 - Guild Welcome Message
 - Thank Watchdog
 - Auto-Complete Hypixel Commands
-- /delname Command
+- `/delname` Command
 
 ### Waypoints
 
@@ -98,7 +102,7 @@ Minecraft mod for Hypixel adding chat related features like autogg, chat coordin
 - Player Count Before Player Name
 - Player Count on Player Leave
 - Player Count Padding
-- Trim Line Separators
+- Fix Centered Text
 - Clean Line Separators
 - Colored Friend/Guild Statuses
 - Compact Game Start Announcements
