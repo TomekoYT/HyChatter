@@ -1,10 +1,11 @@
-package tomeko.hychatter.utils
+package tomeko.hychatter.config
 
 import com.google.gson.JsonObject
 import com.google.gson.JsonParser
 import net.fabricmc.loader.api.FabricLoader
 import org.polyfrost.oneconfig.utils.v1.JsonUtils
 import org.polyfrost.oneconfig.utils.v1.Multithreading
+import tomeko.hychatter.utils.Debug
 import java.io.File
 
 object RemoteData {

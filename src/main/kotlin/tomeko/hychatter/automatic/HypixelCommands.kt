@@ -17,7 +17,7 @@ import com.mojang.brigadier.tree.RootCommandNode
 /*import net.fabricmc.fabric.api.client.command.v2.ClientCommands
 import net.minecraft.client.Minecraft
 *///?}
-import tomeko.hychatter.utils.RemoteData
+import tomeko.hychatter.config.RemoteData
 import java.util.concurrent.CompletableFuture
 
 // Hypixel doesn't send completions for most of its commands

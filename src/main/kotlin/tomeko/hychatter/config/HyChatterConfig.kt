@@ -113,13 +113,6 @@ object HyChatterConfig : Config(
     )
     var autoGGSecondMsgDelay = 1f
 
-    @Switch(
-        title = "Anti GG",
-        description = "Remove GG messages from chat.",
-        category = CATEGORY_AUTOMATIC, subcategory = SUBCATEGORY_AUTOGG
-    )
-    var antiGG = false
-
 
     private const val SUBCATEGORY_AUTOGL = "Auto GL"
 
@@ -136,13 +129,6 @@ object HyChatterConfig : Config(
         category = CATEGORY_AUTOMATIC, subcategory = SUBCATEGORY_AUTOGL
     )
     var autoGLMessage = "glhf"
-
-    @Switch(
-        title = "Anti GL",
-        description = "Remove all GL messages from chat.",
-        category = CATEGORY_AUTOMATIC, subcategory = SUBCATEGORY_AUTOGL
-    )
-    var antiGL = false
 
 
     private const val SUBCATEGORY_AUTOWB = "Auto WB"

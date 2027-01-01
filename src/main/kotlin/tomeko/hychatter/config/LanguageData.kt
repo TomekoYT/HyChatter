@@ -2,7 +2,6 @@ package tomeko.hychatter.config
 
 import com.google.gson.JsonObject
 import tomeko.hychatter.utils.Debug
-import tomeko.hychatter.utils.RemoteData
 import kotlin.properties.ReadOnlyProperty
 
 object LanguageData {
@@ -76,9 +75,6 @@ object LanguageData {
 
     val ACHIEVEMENT_UNLOCKED by regex
     val LEVEL_UP by regex
-
-    val GG_MESSAGES by regex
-    val GL_MESSAGES by regex
 
     val ALREADY_IN_CHANNEL by string
     val PARTY_CONFIRM_WARP by string

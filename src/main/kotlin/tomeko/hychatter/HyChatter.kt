@@ -29,8 +29,6 @@ class HyChatter
     ) {
         Debug.forceLog("Initializing...")
 
-        AntiGG.register()
-        AntiGL.register()
         AutoGG.register()
         AutoFriend.register()
         AutoGL.register()

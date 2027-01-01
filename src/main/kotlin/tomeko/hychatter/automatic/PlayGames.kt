@@ -4,7 +4,7 @@ package tomeko.hychatter.automatic
 import tomeko.hychatter.event.ClientSendMessageEvents
 //?} else
 //import net.fabricmc.fabric.api.client.message.v1.ClientSendMessageEvents
-import tomeko.hychatter.utils.RemoteData
+import tomeko.hychatter.config.RemoteData
 import java.util.Locale
 
 object PlayGames {
