@@ -496,7 +496,7 @@ object HyChatterConfig : Config(
     )
     var sendcoordsMode = 2
 
-    @Keybind(title = "Accept Request", category = CATEGORY_WAYPOINTS, subcategory = SUBCATEGORY_SENDCOORDS_COMMAND)
+    @Keybind(title = "/sendcoords Keybind", category = CATEGORY_WAYPOINTS, subcategory = SUBCATEGORY_SENDCOORDS_COMMAND)
     var sendcoordsKey = KeybindHelper.builder().key(0).action(Runnable { SendCoordsCommand.sendCoords("") }).register()
 
 
